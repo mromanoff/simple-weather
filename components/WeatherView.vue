@@ -11,6 +11,7 @@ import {
 import { describeWeather } from '@/utils/weather-codes';
 import LoadingSpinner from './LoadingSpinner.vue';
 import TemperatureLowHigh from './TemperatureLowHigh.vue';
+import CreditsFooter from './CreditsFooter.vue';
 import DetailIcon from './DetailIcon.vue';
 import WeatherIcon from './WeatherIcon.vue';
 import WindDirection from './WindDirection.vue';
@@ -112,6 +113,8 @@ const view = computed(() => {
         </dd>
       </div>
     </dl>
+
+    <CreditsFooter class="WeatherView-credits" />
   </article>
 </template>
 
@@ -187,6 +190,11 @@ const view = computed(() => {
   width: 170px;
   height: 170px;
   margin: -30px 0 0 -30px;
+}
+
+.WeatherView-credits {
+  margin-top: var(--space--large);
+  padding: 0;
 }
 
 .WeatherView-separator {

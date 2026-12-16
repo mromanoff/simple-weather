@@ -30,10 +30,10 @@ const { save, error } = usePlacePicker(() => emit('done'));
 
     <LocationSearch :placeholder="placeLabel" @select="save" />
 
-    <LocateButton class="SettingsView-locate" @found="save" />
+    <LocateButton @found="save" />
     <InlineError v-if="error">{{ error }}</InlineError>
 
-    <CreditsFooter />
+    <CreditsFooter places />
   </section>
 </template>
 
@@ -63,19 +63,5 @@ const { save, error } = usePlacePicker(() => emit('done'));
 
 .SettingsView-units {
   margin-bottom: var(--space--large);
-}
-
-.SettingsView-locate {
-  align-self: flex-start;
-  margin-top: var(--space--small);
-  min-height: 44px;
-  padding: var(--space--small) 0;
-  font-weight: var(--font-weight--medium);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.SettingsView-locate:disabled {
-  opacity: 0.7;
 }
 </style>

@@ -16,7 +16,7 @@ const { save, error } = usePlacePicker();
       Pick a city once. Its weather appears whenever you click the toolbar icon.
     </p>
 
-    <LocateButton class="WelcomeView-locate button-primary" @found="save">
+    <LocateButton variant="primary" @found="save">
       <p class="WelcomeView-note">Your location is read only when you press it.</p>
     </LocateButton>
     <InlineError v-if="error">{{ error }}</InlineError>
@@ -25,7 +25,7 @@ const { save, error } = usePlacePicker();
 
     <LocationSearch placeholder="Paris, Tokyo…" @select="save" />
 
-    <CreditsFooter />
+    <CreditsFooter places />
   </section>
 </template>
 
@@ -45,10 +45,6 @@ const { save, error } = usePlacePicker();
 
 .WelcomeView-lead {
   margin: var(--space--small) 0 var(--space--large);
-}
-
-.WelcomeView-locate {
-  min-height: 48px;
 }
 
 .WelcomeView-note {
