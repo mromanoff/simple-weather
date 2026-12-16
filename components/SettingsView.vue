@@ -85,7 +85,6 @@ const { locating, error: locationError, locate } = useMyLocation(select);
 }
 
 .SettingsView-locate:disabled {
-  cursor: progress;
   opacity: 0.7;
 }
 </style>

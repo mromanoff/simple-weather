@@ -56,7 +56,6 @@ export function useWeather() {
       const fresh = await fetchWeather(place, unit, signal);
       if (signal.aborted) return;
       weather.value = fresh;
-      stale.value = false;
       refreshing.value = false;
       status.value = 'ready';
       // The cache only speeds up the next open; failing to write it shouldn't fail this load.

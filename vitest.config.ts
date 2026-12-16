@@ -7,5 +7,6 @@ export default defineConfig({
   plugins: [vue(), WxtVitest()],
   test: {
     environment: 'happy-dom',
+    setupFiles: ['./tests/setup.ts'],
   },
 });

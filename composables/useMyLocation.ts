@@ -14,14 +14,9 @@ export function useMyLocation(onFound: (place: Place) => void | Promise<void>) {
     locating.value = true;
     error.value = '';
     try {
-      let here: Place;
-      try {
-        here = await getCurrentPlace();
-      } catch (e) {
-        error.value = (e as Error).message; // already worded for the user
-        return;
-      }
-      if (!disposed) await onFound(here);
+      // The lookup's errors are already worded for the user.
+      const here = await getCurrentPlace().catch((e: Error) => void (error.value = e.message));
+      if (here && !disposed) await onFound(here);
     } catch {
       error.value = 'Couldn’t save your location. Try again.';
     } finally {

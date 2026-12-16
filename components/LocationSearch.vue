@@ -154,10 +154,9 @@ function onKeydown(event: KeyboardEvent) {
   position: absolute;
   z-index: 1;
   width: 100%;
-  margin: 0;
+  margin: var(--space--xSmall) 0 0;
   padding: 0;
   list-style: none;
-  margin-top: var(--space--xSmall);
   overflow: hidden;
   background: var(--color--navy-raised);
   border: 1.5px solid var(--color--navy-line);

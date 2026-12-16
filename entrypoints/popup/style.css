@@ -45,12 +45,10 @@
   /* One ladder: 12 / 14 / 16 / 24, plus the 88px temperature. */
   --font-size--xSmall: 0.75rem;
   --font-size--small: 0.875rem;
-  --font-size--medium: 1rem;
   --font-size--large: 1.5rem;
   --font-size--display: 5.5rem;
 
   --font-weight--light: 300;
-  --font-weight--normal: 400;
   --font-weight--medium: 500;
 
   /* 4px grid; --space--large is the 24px left rail. */
@@ -142,6 +140,23 @@ input {
 button {
   cursor: pointer;
   transition: background-color 0.12s ease;
+}
+
+button:disabled {
+  cursor: progress;
+}
+
+/* The one filled tomato action on a screen (Retry, first-run Use my location). */
+.button-primary {
+  min-height: 44px;
+  padding: var(--space--small) var(--space--large);
+  font-weight: var(--font-weight--medium);
+  background: var(--color--tomato);
+  border-radius: var(--radius);
+}
+
+.button-primary:hover {
+  background: var(--color--tomato-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {

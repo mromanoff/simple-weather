@@ -60,7 +60,9 @@ const view = computed(() => {
     <h1 tabindex="-1" class="WeatherView-errorTitle">Weather unavailable</h1>
     <p v-if="offline">You’re offline. Connect to the internet, then try again.</p>
     <p v-else>The weather service didn’t respond. Try again in a moment.</p>
-    <button class="WeatherView-retry" type="button" @click="$emit('retry')">Try again</button>
+    <button class="WeatherView-retry button-primary" type="button" @click="$emit('retry')">
+      Try again
+    </button>
   </div>
 
   <article v-else class="WeatherView">
@@ -139,7 +141,6 @@ const view = computed(() => {
 }
 
 .WeatherView-updated:disabled {
-  cursor: progress;
   text-decoration: none;
 }
 
@@ -252,14 +253,5 @@ const view = computed(() => {
 
 .WeatherView-retry {
   justify-self: center;
-  min-height: 44px;
-  padding: var(--space--small) var(--space--large);
-  font-weight: var(--font-weight--medium);
-  background: var(--color--tomato);
-  border-radius: var(--radius);
-}
-
-.WeatherView-retry:hover {
-  background: var(--color--tomato-dark);
 }
 </style>

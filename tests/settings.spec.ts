@@ -1,10 +1,10 @@
 import { flushPromises, mount } from '@vue/test-utils';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fakeBrowser } from 'wxt/testing/fake-browser';
+import { describe, expect, it, vi } from 'vitest';
 import LocationSearch from '@/components/LocationSearch.vue';
 import SettingsView from '@/components/SettingsView.vue';
 import { getCurrentPlace } from '@/utils/location';
 import { localeUnit, placeItem, unitItem } from '@/utils/settings';
+import { mockFetch, mockFetchImpl, mockGeolocation } from './fixtures';
 
 const paris = {
   name: 'Paris',
@@ -20,27 +20,6 @@ const lyon = {
   latitude: 45.75,
   longitude: 4.85,
 };
-
-function mockFetch(body: unknown) {
-  const fn = vi.fn().mockResolvedValue({ ok: true, json: async () => body });
-  vi.stubGlobal('fetch', fn);
-  return fn;
-}
-
-function mockGeolocation(result: { coords: object } | { code: number }) {
-  vi.stubGlobal('navigator', {
-    geolocation: {
-      getCurrentPosition: (ok: (p: unknown) => void, fail: (e: unknown) => void) =>
-        'coords' in result ? ok(result) : fail(result),
-    },
-  });
-}
-
-beforeEach(() => fakeBrowser.reset());
-afterEach(() => {
-  vi.unstubAllGlobals();
-  vi.useRealTimers();
-});
 
 describe('localeUnit', () => {
   it('picks °F where it is the everyday unit and °C elsewhere', () => {
@@ -133,7 +112,7 @@ describe('getCurrentPlace', () => {
 
   it('still returns the coordinates if naming fails', async () => {
     mockGeolocation({ coords: { latitude: 36.1, longitude: -115.1 } });
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
+    mockFetchImpl(() => Promise.reject(new TypeError('offline')));
     expect(await getCurrentPlace()).toMatchObject({ name: 'Current location', latitude: 36.1 });
   });
 

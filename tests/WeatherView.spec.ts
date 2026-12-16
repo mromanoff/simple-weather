@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import WeatherIcon from '@/components/WeatherIcon.vue';
 import WeatherView from '@/components/WeatherView.vue';
 import type { Weather } from '@/utils/api';
@@ -91,8 +91,6 @@ describe('WeatherView', () => {
 });
 
 describe('WeatherIcon', () => {
-  afterEach(() => vi.unstubAllGlobals());
-
   const svgOf = (name: string) =>
     decodeURIComponent(
       mount(WeatherIcon, { props: { name } }).get('img').attributes('src')!.split(',')[1]!,
