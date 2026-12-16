@@ -1,0 +1,2 @@
+# Claude Code local settings (ignored by git globally, which Prettier does not read)
+.claude/settings.local.json
