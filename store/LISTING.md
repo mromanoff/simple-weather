@@ -26,7 +26,7 @@ Open Simple Weather and see the weather for your city in two seconds.
 
 Private by design: no account, no analytics, no ads. Your location is read only when you press "Use my location". City and unit are saved in Chrome; the developer receives nothing.
 
-Weather data by Open-Meteo.com (CC BY 4.0). Location data based on GeoNames. Place names for "Use my location" by BigDataCloud. Icons: Meteocons (MIT).
+Weather data by Open-Meteo.com (CC BY 4.0). Location data based on GeoNames. Icons: Meteocons (MIT).
 
 ## Category
 
@@ -57,5 +57,5 @@ No host permissions are requested: the weather, search and place-name services s
 ## Compliance notes (checked 2026-12-16)
 
 - Open-Meteo free API: non-commercial only (no ads or subscriptions), 600/min, 5,000/hour, 10,000/day per IP; credit link next to displayed data (CC BY 4.0). Geocoding: "Location data based on GeoNames".
-- BigDataCloud free client-side reverse geocoding: no attribution required by the pages read; fair use requires the call to come from the client with the user's current coordinates (it does). Its terms bar using its name or logos on your site; a plain-text provider credit is unclear. Keep the in-app credit or drop it: your call (see PR notes).
+- BigDataCloud free client-side reverse geocoding: no attribution required by the pages read; fair use requires the call to come from the client with the user's current coordinates (it does). Its terms bar using its name or logos on your site and a plain-text credit is unclear, so there is no in-app credit (decided 2026-12-16); it is disclosed in PRIVACY.md only.
 - BigDataCloud's pages do not state how long IPs or coordinates are kept; the policy says so honestly. Ask support@bigdatacloud.com for their Data Handling Statement if a retention claim is wanted.

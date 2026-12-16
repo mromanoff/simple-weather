@@ -150,6 +150,8 @@ describe('SettingsView', () => {
   it('credits GeoNames next to place search (Open-Meteo geocoding terms)', () => {
     const wrapper = mount(SettingsView);
     expect(wrapper.find('a[href="https://www.geonames.org"]').exists()).toBe(true);
+    // BigDataCloud asks for no credit and bars use of its name: PRIVACY.md discloses it instead.
+    expect(wrapper.find('a[href*="bigdatacloud"]').exists()).toBe(false);
   });
 
   it('labels the unit choice for everyone, not only screen readers', () => {
