@@ -11,6 +11,7 @@ import {
 import { describeWeather } from '@/utils/weather-codes';
 import LoadingSpinner from './LoadingSpinner.vue';
 import TemperatureLowHigh from './TemperatureLowHigh.vue';
+import DetailIcon from './DetailIcon.vue';
 import WeatherIcon from './WeatherIcon.vue';
 import WindDirection from './WindDirection.vue';
 
@@ -78,12 +79,12 @@ const view = computed(() => {
     <dl class="WeatherView-details">
       <div class="WeatherView-row">
         <dt>Wind</dt>
-        <dd class="WeatherView-rowIcon"><WeatherIcon name="wind" /></dd>
+        <dd class="WeatherView-rowIcon"><DetailIcon name="wind" /></dd>
         <dd><WindDirection :degrees="weather!.windDirection" :speed="view.wind" /></dd>
       </div>
       <div v-for="row in view.details" :key="row.label" class="WeatherView-row">
         <dt>{{ row.label }}</dt>
-        <dd class="WeatherView-rowIcon"><WeatherIcon :name="row.icon" /></dd>
+        <dd class="WeatherView-rowIcon"><DetailIcon :name="row.icon" /></dd>
         <dd>{{ row.value }}</dd>
       </div>
     </dl>
@@ -168,13 +169,6 @@ const view = computed(() => {
 
 .WeatherView-row .WeatherView-rowIcon {
   text-align: center;
-}
-
-.WeatherView-rowIcon img {
-  display: block;
-  width: 44px;
-  height: 44px;
-  margin: -10px auto;
 }
 
 .WeatherView-error {

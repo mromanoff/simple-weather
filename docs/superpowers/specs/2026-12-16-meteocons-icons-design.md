@@ -26,3 +26,7 @@ moderate → `overcast-*`, heavy → `extreme-*` — for drizzle, rain, showers,
 - Bundled eagerly (marked as a shortcut in `utils/meteocons.ts`).
 
 **Non-goals:** the wind-direction arrow (separate redesign decision), new layout.
+
+**Follow-up (user, 2026-12-16):** detail-row icons are monochrome, the text colour, and never animate.
+They use Meteocons' monochrome style as a still CSS luminance mask filled with `currentColor` (black/white
+swapped so inner details stay cut out; wind's draw-on `stroke-dasharray` removed so its lines are whole).

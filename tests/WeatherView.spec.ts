@@ -4,7 +4,7 @@ import WeatherIcon from '@/components/WeatherIcon.vue';
 import WeatherView from '@/components/WeatherView.vue';
 import type { Weather } from '@/utils/api';
 import { DEFAULT_PLACE } from '@/utils/settings';
-import { ICON_NAMES } from '@/utils/meteocons';
+import { maskSrc, MONO_ICON_NAMES } from '@/utils/meteocons';
 
 const weather: Weather = {
   place: DEFAULT_PLACE,
@@ -78,9 +78,19 @@ describe('WeatherIcon', () => {
     expect(svgOf('clear-day')).toMatch(/<animate/);
   });
 
-  it('has a file for every detail-row icon', () => {
+  it('has a monochrome file for every detail-row icon', () => {
     for (const name of ['wind', 'humidity', 'barometer', 'mist', 'sunrise', 'sunset'])
-      expect(ICON_NAMES).toContain(name);
+      expect(MONO_ICON_NAMES).toContain(name);
+  });
+
+  it('makes still, colour-swapped masks for the detail rows', () => {
+    const svg = decodeURIComponent(maskSrc('humidity').split(',')[1]!);
+    expect(svg).toMatch(/^<svg/);
+    expect(svg).not.toMatch(/<animate/);
+    expect(svg).not.toMatch(/"black"[\s\S]*"black"/); // was one white detail
+    expect(svg).toMatch(/"white"/);
+    // Wind's lines are dashed only for its draw-on animation.
+    expect(decodeURIComponent(maskSrc('wind'))).not.toMatch(/stroke-dasharray/);
   });
 
   it('shows a still frame when the user prefers reduced motion', () => {
