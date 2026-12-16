@@ -39,14 +39,14 @@ describe('WeatherView', () => {
     expect(wrapper.emitted('retry')).toHaveLength(1);
   });
 
-  it('says offline when the browser is offline, otherwise blames the service', () => {
-    const online = vi.spyOn(navigator, 'onLine', 'get');
-    online.mockReturnValue(false);
+  it('says offline when the load failed offline, otherwise blames the service', () => {
     const props = { weather: null, status: 'error' as const };
-    expect(mount(WeatherView, { props }).text()).toContain('offline');
-    online.mockReturnValue(true);
-    expect(mount(WeatherView, { props }).text()).toContain('didn’t respond');
-    online.mockRestore();
+    expect(mount(WeatherView, { props: { ...props, failure: 'offline' } }).text()).toContain(
+      'offline',
+    );
+    expect(mount(WeatherView, { props: { ...props, failure: 'service' } }).text()).toContain(
+      'didn’t respond',
+    );
   });
 
   it('shows when the weather was updated and refreshes on tap', async () => {
@@ -91,15 +91,16 @@ describe('WeatherView', () => {
 });
 
 describe('WeatherIcon', () => {
-  const svgOf = (name: string) =>
-    decodeURIComponent(
-      mount(WeatherIcon, { props: { name } }).get('img').attributes('src')!.split(',')[1]!,
-    );
+  const svgOf = async (name: string) => {
+    const img = mount(WeatherIcon, { props: { name } }).get('img');
+    await vi.waitFor(() => expect(img.attributes('src')).toBeTruthy());
+    return decodeURIComponent(img.attributes('src')!.split(',')[1]!);
+  };
 
-  it('is a decorative animated image', () => {
+  it('is a decorative animated image', async () => {
     const img = mount(WeatherIcon, { props: { name: 'clear-day' } }).get('img');
     expect(img.attributes('alt')).toBe('');
-    expect(svgOf('clear-day')).toMatch(/<animate/);
+    expect(await svgOf('clear-day')).toMatch(/<animate/);
   });
 
   it('has a monochrome file for every detail-row icon', () => {
@@ -117,9 +118,9 @@ describe('WeatherIcon', () => {
     expect(decodeURIComponent(maskSrc('wind'))).not.toMatch(/stroke-dasharray/);
   });
 
-  it('shows a still frame when the user prefers reduced motion', () => {
+  it('shows a still frame when the user prefers reduced motion', async () => {
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce') }));
-    const svg = svgOf('thunderstorms-day-rain');
+    const svg = await svgOf('thunderstorms-day-rain');
     expect(svg).toMatch(/^<svg/);
     expect(svg).not.toMatch(/<animate|<set\b/);
   });

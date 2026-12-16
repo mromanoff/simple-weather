@@ -3,7 +3,8 @@ import type { Unit } from './format';
 export interface Place {
   name: string;
   region?: string;
-  country: string;
+  /** Open-Meteo omits it for some results */
+  country?: string;
   latitude: number;
   longitude: number;
 }
@@ -108,7 +109,7 @@ interface GeocodingResponse {
   results?: {
     name: string;
     admin1?: string;
-    country: string;
+    country?: string;
     latitude: number;
     longitude: number;
   }[];

@@ -21,12 +21,11 @@ const props = defineProps<{
   /** the last refresh failed; the weather shown is older than it should be */
   stale?: boolean;
   refreshing?: boolean;
+  /** why loading failed, when status is 'error' */
+  failure?: 'offline' | 'service';
 }>();
 
 defineEmits<{ retry: [] }>();
-
-// Read when the error screen renders, so it reflects the connection at that moment.
-const offline = computed(() => props.status === 'error' && navigator.onLine === false);
 
 const view = computed(() => {
   const w = props.weather;
@@ -58,7 +57,7 @@ const view = computed(() => {
 
   <div v-else-if="!view" class="WeatherView-error" role="alert">
     <h1 tabindex="-1" class="WeatherView-errorTitle">Weather unavailable</h1>
-    <p v-if="offline">You’re offline. Connect to the internet, then try again.</p>
+    <p v-if="failure === 'offline'">You’re offline. Connect to the internet, then try again.</p>
     <p v-else>The weather service didn’t respond. Try again in a moment.</p>
     <button class="WeatherView-retry button-primary" type="button" @click="$emit('retry')">
       Try again
@@ -127,7 +126,10 @@ const view = computed(() => {
 
 .WeatherView-date {
   position: absolute;
-  top: 1.25rem;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: var(--layout--nav);
   font-size: var(--font-size--small);
 }
 
@@ -222,12 +224,6 @@ const view = computed(() => {
 
 .WeatherView-cellIcon {
   grid-area: 1 / 1 / 3 / 2;
-}
-
-.WeatherView-cellIcon :deep(.DetailIcon) {
-  width: 32px;
-  height: 32px;
-  margin: 0;
 }
 
 .WeatherView-cellValue {

@@ -1,23 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useMyLocation } from '@/composables/useMyLocation';
-import type { Place } from '@/utils/api';
-import { placeItem } from '@/utils/settings';
-import InlineError from './InlineError.vue';
+import { usePlacePicker } from '@/composables/usePlacePicker';
 import CreditsFooter from './CreditsFooter.vue';
+import InlineError from './InlineError.vue';
+import LocateButton from './LocateButton.vue';
 import LocationSearch from './LocationSearch.vue';
 
 // Saving the place is all it takes: useWeather watches it and loads the weather.
-const saveError = ref('');
-async function choose(place: Place) {
-  saveError.value = '';
-  try {
-    await placeItem.setValue(place);
-  } catch {
-    saveError.value = 'Couldn’t save your city. Try again.';
-  }
-}
-const { locating, error, locate } = useMyLocation(choose);
+const { save, error } = usePlacePicker();
 </script>
 
 <template>
@@ -27,21 +16,14 @@ const { locating, error, locate } = useMyLocation(choose);
       Pick a city once. Its weather appears whenever you click the toolbar icon.
     </p>
 
-    <button
-      type="button"
-      class="WelcomeView-locate button-primary"
-      :disabled="locating"
-      :aria-busy="locating"
-      @click="locate"
-    >
-      {{ locating ? 'Finding your location…' : 'Use my location' }}
-    </button>
-    <p class="WelcomeView-note">Your location is read only when you press it.</p>
-    <InlineError v-if="error || saveError">{{ error || saveError }}</InlineError>
+    <LocateButton class="WelcomeView-locate button-primary" @found="save">
+      <p class="WelcomeView-note">Your location is read only when you press it.</p>
+    </LocateButton>
+    <InlineError v-if="error">{{ error }}</InlineError>
 
     <div class="WelcomeView-or" role="separator">or</div>
 
-    <LocationSearch placeholder="Paris, Tokyo…" @select="choose" />
+    <LocationSearch placeholder="Paris, Tokyo…" @select="save" />
 
     <CreditsFooter />
   </section>

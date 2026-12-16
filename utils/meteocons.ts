@@ -1,9 +1,8 @@
 // Meteocons v3 "fill" icons (MIT, Bas Milius), copied into assets/meteocons/ — only the ones
 // mapped in weather-codes.ts and used by the detail rows.
-// shortcut: all ~50 files (~400 KB) are bundled eagerly as strings; switch to a lazy glob
-// if the set grows a lot.
+// The ~50 weather icons (~400 KB) load on demand, one small chunk per icon, so the popup only
+// parses the one it shows. The 6 monochrome detail icons (~24 KB) stay eager.
 const files = import.meta.glob<string>('../assets/meteocons/*.svg', {
-  eager: true,
   query: '?raw',
   import: 'default',
 });
@@ -15,15 +14,15 @@ const monoFiles = import.meta.glob<string>('../assets/meteocons/monochrome/*.svg
   import: 'default',
 });
 
-const byName = (globbed: Record<string, string>): Record<string, string> =>
+const byName = <T>(globbed: Record<string, T>): Record<string, T> =>
   Object.fromEntries(
-    Object.entries(globbed).map(([path, svg]) => [path.replace(/^.*\/|\.svg$/g, ''), svg]),
+    Object.entries(globbed).map(([path, value]) => [path.replace(/^.*\/|\.svg$/g, ''), value]),
   );
 
-const svgs = byName(files);
+const loaders = byName(files);
 const monoSvgs = byName(monoFiles);
 
-export const ICON_NAMES = Object.keys(svgs);
+export const ICON_NAMES = Object.keys(loaders);
 export const MONO_ICON_NAMES = Object.keys(monoSvgs);
 
 /** Drop the SMIL animation tags, leaving the icon's first frame (for reduced motion). */
@@ -35,8 +34,8 @@ function stillFrame(svg: string): string {
  * A data URL for `<img src>`. An `<img>` (not inline SVG) keeps the files' internal ids from
  * clashing. Their animation is SMIL, which CSS can't stop, so `still` strips it.
  */
-export function iconSrc(name: string, still = false): string {
-  const svg = svgs[name] ?? svgs['not-available']!;
+export async function iconSrc(name: string, still = false): Promise<string> {
+  const svg = await (loaders[name] ?? loaders['not-available']!)();
   return `data:image/svg+xml,${encodeURIComponent(still ? stillFrame(svg) : svg)}`;
 }
 
