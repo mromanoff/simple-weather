@@ -14,4 +14,10 @@ describe('WindDirection', () => {
     // From the west (270°) blows east: no turn from the right-pointing arrow (360°).
     expect(rotation(270)).toContain('rotate(360deg)');
   });
+
+  it('says where the wind comes from, whichever way the arrow points', () => {
+    const wrapper = mount(WindDirection, { props: { degrees: 200, speed: '7 mph' } });
+    expect(wrapper.get('.visually-hidden').text()).toBe('from the south-southwest, 7 mph');
+    expect(rotation(90)).toContain('rotate(180deg)');
+  });
 });
