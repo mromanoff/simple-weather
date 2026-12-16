@@ -117,18 +117,25 @@ function onKeydown(event: KeyboardEvent) {
   display: block;
   margin-bottom: var(--space--small);
   font-size: var(--font-size--small);
+  font-weight: var(--font-weight--medium);
 }
 
 .LocationSearch-input {
   width: 100%;
-  height: 56px;
+  height: 52px;
   padding: var(--space--medium);
-  border: 1px solid var(--color--grey700);
+  background: var(--color--navy-raised);
+  border: 1.5px solid var(--color--navy-line);
+  border-radius: var(--radius);
+  caret-color: var(--color--sun);
+}
+
+.LocationSearch-input:hover {
+  border-color: var(--color--cream-line);
 }
 
 .LocationSearch-input::placeholder {
   color: var(--text-color);
-  opacity: 0.8;
 }
 
 .LocationSearch-input:focus::placeholder {
@@ -142,9 +149,11 @@ function onKeydown(event: KeyboardEvent) {
   margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--color--grey800);
-  border: 1px solid var(--color--grey700);
-  border-top: none;
+  margin-top: var(--space--xSmall);
+  overflow: hidden;
+  background: var(--color--navy-raised);
+  border: 1.5px solid var(--color--navy-line);
+  border-radius: var(--radius);
 }
 
 .LocationSearch-option {
@@ -154,13 +163,12 @@ function onKeydown(event: KeyboardEvent) {
 
 .LocationSearch-option--active,
 .LocationSearch-option:hover {
-  background: var(--color--blue700);
+  background: var(--color--tomato);
 }
 
 .LocationSearch-status {
   min-height: 1.4em;
   margin: var(--space--xSmall) 0 0;
   font-size: var(--font-size--small);
-  opacity: 0.8;
 }
 </style>

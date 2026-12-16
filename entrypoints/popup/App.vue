@@ -64,7 +64,7 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 .App {
   position: relative;
   display: grid;
-  grid-template-rows: 50px 1fr auto;
+  grid-template-rows: 56px 1fr auto;
   height: 100%;
 }
 
@@ -72,7 +72,7 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding: var(--space--medium);
+  padding: 0 var(--space--medium);
 }
 
 .App-nav--back {
@@ -82,8 +82,9 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 .App-navButton {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
 }
 
 .App-main {
@@ -92,9 +93,8 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 }
 
 .App-credit {
-  padding: 0 var(--space--large) var(--space--small);
-  font-size: var(--font-size--xxSmall);
-  opacity: 0.8;
+  padding: var(--space--small) var(--space--large) var(--space--medium);
+  font-size: var(--font-size--xSmall);
 }
 
 .fade-enter-active,

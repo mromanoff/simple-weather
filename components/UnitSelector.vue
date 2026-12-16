@@ -32,18 +32,24 @@ const options: { value: Unit; label: string; name: string }[] = [
   grid-template-columns: 100px 100px;
   gap: var(--space--medium);
   justify-content: center;
-  padding: var(--space--xLarge);
-  background: var(--color--grey800);
+  padding: var(--space--large);
+  background: var(--color--navy-raised);
+  border-radius: var(--radius);
 }
 
 .UnitSelector-button {
   height: 44px;
-  background: var(--color--grey700);
-  border-radius: 4px;
-  letter-spacing: 0.09em;
+  font-weight: var(--font-weight--medium);
+  border: 1.5px solid var(--color--navy-line);
+  border-radius: var(--radius);
+}
+
+.UnitSelector-button:hover {
+  border-color: var(--color--cream);
 }
 
 .UnitSelector-button--active {
-  background: var(--color--blue700);
+  background: var(--color--tomato);
+  border-color: var(--color--tomato);
 }
 </style>

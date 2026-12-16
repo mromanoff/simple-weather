@@ -1,45 +1,73 @@
-/* Design tokens and base styles, ported from the 2019 theme.css / base.css / typography.css. */
+/* Rubik (SIL OFL 1.1), self-hosted variable font: one file per subset serves weights 300-500. */
+@font-face {
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url('../../assets/fonts/rubik-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url('../../assets/fonts/rubik-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Design tokens. Enamel-sign palette: cream lettering on the sky photos, navy and tomato in settings. */
 :root {
   --layout--width: 375px;
   --layout--height: 594px;
 
-  --color--blue300: #76bfff;
-  --color--blue400: #3498ef;
-  --color--blue600: #398bd3;
-  --color--blue700: #2978be;
-  --color--grey400: #78909c;
-  --color--grey700: #455a64;
-  --color--grey800: #37474f;
-  --color--grey900: #263238;
-  --color--red300: #ff8e8e;
-  --color--white: #fff;
+  --color--cream: #fff8ec;
+  --color--cream-line: rgb(255 248 236 / 55%);
+  --color--tomato: #c2412d;
+  --color--tomato-dark: #a3341f;
+  --color--navy: #1e2550;
+  --color--navy-raised: #2a3266;
+  --color--navy-line: #7a81bc;
+  --color--sun: #ffd77a;
+  --color--coral: #ffb3a7;
 
-  --text-color: var(--color--white);
-  --link-color: var(--color--white);
+  --text-color: var(--color--cream);
+  --link-color: var(--color--cream);
 
-  --font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
-  --line-height: 1.4;
-  --font-size--xxSmall: 0.65rem;
+  --font-family: Rubik, system-ui, sans-serif;
+  --line-height: 1.5;
+  /* One ladder: 12 / 14 / 16 / 24, plus the 88px temperature. */
+  --font-size--xSmall: 0.75rem;
   --font-size--small: 0.875rem;
   --font-size--medium: 1rem;
-  --font-size--large: 1.125rem;
-  --font-size--xLarge: 1.5rem;
+  --font-size--large: 1.5rem;
+  --font-size--display: 5.5rem;
 
   --font-weight--light: 300;
   --font-weight--normal: 400;
+  --font-weight--medium: 500;
 
+  /* 4px grid; --space--large is the 24px left rail. */
   --space--xSmall: 0.25rem;
   --space--small: 0.5rem;
   --space--medium: 1rem;
   --space--large: 1.5rem;
   --space--xLarge: 2rem;
+
+  --radius: 8px;
 }
 
 :root[theme='day'] {
-  /* 30% darker than the 2019 sky so small white text reaches 4.5:1 contrast (WCAG AA). */
+  /* 38% darker than the 2019 sky: the lightest tint that keeps small cream and sun-yellow text at 4.5:1 (WCAG AA) over the brightest clouds. */
   --background-color: #2f5caf;
   --background-image:
-    linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)), url('../../assets/img/bg-day.jpg');
+    linear-gradient(rgb(0 0 0 / 38%), rgb(0 0 0 / 38%)), url('../../assets/img/bg-day.jpg');
 }
 
 :root[theme='night'] {
@@ -48,7 +76,7 @@
 }
 
 :root[theme='settings'] {
-  --background-color: var(--color--grey900);
+  --background-color: var(--color--navy);
   --background-image: none;
 }
 
@@ -73,7 +101,14 @@ body {
   font-family: var(--font-family);
   font-size: 16px;
   line-height: var(--line-height);
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: var(--color--cream-line) transparent;
   transition: background-color 0.3s ease;
+}
+
+::selection {
+  color: var(--color--cream);
+  background: var(--color--tomato);
 }
 
 #app {
@@ -88,6 +123,7 @@ h2 {
 
 a {
   color: var(--link-color);
+  text-underline-offset: 0.15em;
 }
 
 button,
@@ -103,15 +139,14 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color--blue300);
+  outline: 2px solid var(--color--sun);
   outline-offset: 2px;
 }
 
 hr {
-  height: 1px;
+  height: 0;
   border: 0;
-  border-top: 1px solid currentColor;
-  opacity: 0.4;
+  border-top: 1.5px dashed var(--color--cream-line);
 }
 
 .visually-hidden {
