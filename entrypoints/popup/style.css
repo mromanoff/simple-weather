@@ -6,6 +6,7 @@
   --color--blue300: #76bfff;
   --color--blue400: #3498ef;
   --color--blue600: #398bd3;
+  --color--blue700: #2978be;
   --color--grey400: #78909c;
   --color--grey700: #455a64;
   --color--grey800: #37474f;
@@ -35,8 +36,10 @@
 }
 
 :root[theme='day'] {
-  --background-color: #4384fa;
-  --background-image: url('../../assets/img/bg-day.jpg');
+  /* 30% darker than the 2019 sky so small white text reaches 4.5:1 contrast (WCAG AA). */
+  --background-color: #2f5caf;
+  --background-image:
+    linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)), url('../../assets/img/bg-day.jpg');
 }
 
 :root[theme='night'] {
@@ -61,7 +64,10 @@ body {
   height: var(--layout--height);
   overflow: hidden;
   color: var(--text-color);
-  background: var(--background-color) var(--background-image) top left / cover no-repeat;
+  background-color: var(--background-color);
+  background-image: var(--background-image);
+  background-size: cover;
+  background-repeat: no-repeat;
   font-family: var(--font-family);
   font-size: 16px;
   line-height: var(--line-height);

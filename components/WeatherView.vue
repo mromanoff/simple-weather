@@ -55,6 +55,7 @@ const view = computed(() => {
   <LoadingSpinner v-if="status === 'loading' && !view" />
 
   <div v-else-if="!view" class="WeatherView-error" role="alert">
+    <h1 class="WeatherView-errorTitle">Weather unavailable</h1>
     <p>Couldn’t load the weather. Check your connection and try again.</p>
     <button class="WeatherView-retry" type="button" @click="$emit('retry')">Try again</button>
   </div>
@@ -190,10 +191,15 @@ const view = computed(() => {
   text-align: center;
 }
 
+.WeatherView-errorTitle {
+  font-size: var(--font-size--xLarge);
+  font-weight: var(--font-weight--normal);
+}
+
 .WeatherView-retry {
   justify-self: center;
   padding: var(--space--small) var(--space--large);
-  background: var(--color--blue400);
+  background: var(--color--blue700);
   border-radius: 4px;
 }
 </style>

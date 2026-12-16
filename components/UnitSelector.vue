@@ -44,6 +44,6 @@ const options: { value: Unit; label: string; name: string }[] = [
 }
 
 .UnitSelector-button--active {
-  background: var(--color--blue400);
+  background: var(--color--blue700);
 }
 </style>

@@ -148,7 +148,7 @@ function onKeydown(event: KeyboardEvent) {
 
 .LocationSearch-option--active,
 .LocationSearch-option:hover {
-  background: var(--color--blue600);
+  background: var(--color--blue700);
 }
 
 .LocationSearch-status {
