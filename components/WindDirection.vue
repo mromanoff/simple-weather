@@ -10,10 +10,10 @@ const words = computed(() => compassWords(props.degrees));
 
 <template>
   <span class="WindDirection">
-    <!-- The arrow points up at 0° and turns with the reported direction, as in 2019. -->
+    <!-- Points where the wind blows to (downwind); the compass letters give where it comes from. -->
     <svg
       class="WindDirection-arrow"
-      :style="{ transform: `rotate(${degrees - 90}deg)` }"
+      :style="{ transform: `rotate(${degrees + 90}deg)` }"
       width="18"
       height="18"
       viewBox="0 0 24 24"

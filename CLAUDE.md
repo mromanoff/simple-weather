@@ -37,7 +37,3 @@ CI (`.github/workflows/ci.yml`) runs, in order: lint, format:check, typecheck, t
 - **`public/icon/`** holds the extension icons.
 - **Tests** live in `tests/`, use Vue Test Utils + happy-dom; `fakeBrowser` (`wxt/testing/fake-browser`) backs storage — call `fakeBrowser.reset()` in `beforeEach`, and stub `fetch`/`navigator` with `vi.stubGlobal`. Shared API fixture: `tests/fixtures.ts`. `vitest.config.ts` uses `WxtVitest()` (provides `@/` alias and WXT browser API fakes) but it doesn't load WXT modules, so `@vitejs/plugin-vue` is added there explicitly.
 - **Style**: Prettier with single quotes, `printWidth` 100; ESLint uses `@vue/eslint-config-prettier/skip-formatting`, so formatting is Prettier's job only.
-
-## Open to-dos
-
-- At redesign time, decide the wind-direction arrow: it points to where the wind comes from (as in 2019); many weather apps point where it blows to.

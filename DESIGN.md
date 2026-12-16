@@ -203,7 +203,7 @@ A 52px navy-raised field with a 1.5px navy-line border, 16px padding, sun caret,
 
 ### Detail cell
 
-The signature grid unit: a 32px monochrome Meteocon painted in `currentColor` through a luminance mask (always still), a 14px label, and a 16px medium value that never wraps. Wind adds an 18px rotating arrow before compass and speed.
+The signature grid unit: a 32px monochrome Meteocon painted in `currentColor` through a luminance mask (always still), a 14px label, and a 16px medium value that never wraps. Wind adds an 18px rotating arrow before compass and speed; the arrow points where the wind blows to, while the compass letters (and the spoken text) say where it comes from.
 
 ### Temperature block
 
