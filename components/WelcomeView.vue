@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue';
 import { useMyLocation } from '@/composables/useMyLocation';
 import type { Place } from '@/utils/api';
 import { placeItem } from '@/utils/settings';
@@ -7,7 +8,15 @@ import CreditsFooter from './CreditsFooter.vue';
 import LocationSearch from './LocationSearch.vue';
 
 // Saving the place is all it takes: useWeather watches it and loads the weather.
-const choose = (place: Place) => placeItem.setValue(place);
+const saveError = ref('');
+async function choose(place: Place) {
+  saveError.value = '';
+  try {
+    await placeItem.setValue(place);
+  } catch {
+    saveError.value = 'Couldn’t save your city. Try again.';
+  }
+}
 const { locating, error, locate } = useMyLocation(choose);
 </script>
 
@@ -28,7 +37,7 @@ const { locating, error, locate } = useMyLocation(choose);
       {{ locating ? 'Finding your location…' : 'Use my location' }}
     </button>
     <p class="WelcomeView-note">Your location is read only when you press it.</p>
-    <InlineError v-if="error">{{ error }}</InlineError>
+    <InlineError v-if="error || saveError">{{ error || saveError }}</InlineError>
 
     <div class="WelcomeView-or" role="separator">or</div>
 

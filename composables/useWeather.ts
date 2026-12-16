@@ -24,6 +24,7 @@ export function useWeather() {
     const { signal } = (controller = new AbortController());
     let usable: Weather | null = null;
     refreshing.value = false;
+    stale.value = false;
 
     try {
       const [place, unit, cached] = await Promise.all([

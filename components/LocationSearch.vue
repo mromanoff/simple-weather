@@ -36,9 +36,10 @@ watch(query, (text) => {
     results.value = [];
     return;
   }
+  // Close the old suggestions now: they no longer match the text and must not be selectable.
+  state.value = 'searching';
   timer = setTimeout(async () => {
     const { signal } = (controller = new AbortController());
-    state.value = 'searching';
     try {
       results.value = await searchCities(text.trim(), signal);
       state.value = 'done';
@@ -64,11 +65,11 @@ function onKeydown(event: KeyboardEvent) {
   const n = results.value.length;
   if (!open.value) {
     // Reopen suggestions hidden by Escape.
-    if (event.key === 'ArrowDown' && n > 0) state.value = 'done';
+    if (event.key === 'ArrowDown' && n > 0 && state.value === 'idle') state.value = 'done';
     return;
   }
   if (event.key === 'ArrowDown') active.value = (active.value + 1) % n;
-  else if (event.key === 'ArrowUp') active.value = (active.value - 1 + n) % n;
+  else if (event.key === 'ArrowUp') active.value = active.value <= 0 ? n - 1 : active.value - 1;
   else if (event.key === 'Enter' && active.value >= 0) choose(results.value[active.value]!);
   else if (event.key === 'Escape') {
     state.value = 'idle';
