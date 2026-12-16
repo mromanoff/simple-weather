@@ -29,7 +29,7 @@ const { locating, error, locate } = useMyLocation(choose);
 
     <button
       type="button"
-      class="WelcomeView-locate"
+      class="WelcomeView-locate button-primary"
       :disabled="locating"
       :aria-busy="locating"
       @click="locate"
@@ -67,18 +67,6 @@ const { locating, error, locate } = useMyLocation(choose);
 
 .WelcomeView-locate {
   min-height: 48px;
-  padding: var(--space--small) var(--space--large);
-  font-weight: var(--font-weight--medium);
-  background: var(--color--tomato);
-  border-radius: var(--radius);
-}
-
-.WelcomeView-locate:hover {
-  background: var(--color--tomato-dark);
-}
-
-.WelcomeView-locate:disabled {
-  cursor: progress;
 }
 
 .WelcomeView-note {

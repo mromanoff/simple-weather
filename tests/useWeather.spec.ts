@@ -1,17 +1,11 @@
 import { flushPromises } from '@vue/test-utils';
 import { effectScope } from 'vue';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { useWeather } from '@/composables/useWeather';
 import type { Weather } from '@/utils/api';
 import { placeItem, unitItem, weatherItem } from '@/utils/settings';
-import { forecastResponse, lasVegas } from './fixtures';
+import { forecastResponse, lasVegas, mockFetchImpl as mockFetch } from './fixtures';
 
-function mockFetch(impl: () => Promise<unknown>) {
-  const fn = vi.fn(impl);
-  vi.stubGlobal('fetch', fn);
-  return fn;
-}
 const ok = () => Promise.resolve({ ok: true, json: async () => forecastResponse });
 
 function run() {
@@ -42,8 +36,6 @@ const cached = (overrides: Partial<Weather> = {}): Weather => ({
 });
 
 beforeEach(async () => {
-  fakeBrowser.reset();
-  vi.unstubAllGlobals();
   vi.restoreAllMocks();
   await placeItem.setValue(lasVegas);
 });

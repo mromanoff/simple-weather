@@ -27,7 +27,7 @@ export const ICON_NAMES = Object.keys(svgs);
 export const MONO_ICON_NAMES = Object.keys(monoSvgs);
 
 /** Drop the SMIL animation tags, leaving the icon's first frame (for reduced motion). */
-export function stillFrame(svg: string): string {
+function stillFrame(svg: string): string {
   return svg.replace(/<(animate|animateTransform|animateMotion|set)\b[^>]*\/>/g, '');
 }
 

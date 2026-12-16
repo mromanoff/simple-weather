@@ -1,5 +1,7 @@
 export type Unit = 'metric' | 'imperial';
 
+const sector = (degrees: number) => Math.round(degrees / 22.5) % 16;
+
 const COMPASS = 'N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split(' ');
 
 const COMPASS_WORDS = [
@@ -22,10 +24,10 @@ const COMPASS_WORDS = [
 ];
 
 /** "SSW" spoken as screen readers should say it: the direction the wind blows from. */
-export const compassWords = (degrees: number) => COMPASS_WORDS[Math.round(degrees / 22.5) % 16]!;
+export const compassWords = (degrees: number) => COMPASS_WORDS[sector(degrees)]!;
 
 export function compassDirection(degrees: number): string {
-  return COMPASS[Math.round(degrees / 22.5) % 16]!;
+  return COMPASS[sector(degrees)]!;
 }
 
 const round = (n: number, digits = 0) => +n.toFixed(digits);

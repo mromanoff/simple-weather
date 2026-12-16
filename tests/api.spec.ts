@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { fetchWeather, reverseGeocode, searchCities, type Place } from '@/utils/api';
-import { forecastResponse } from './fixtures';
+import { forecastResponse, mockFetch } from './fixtures';
 
 const vegas: Place = {
   name: 'Las Vegas',
@@ -9,14 +9,6 @@ const vegas: Place = {
   latitude: 36.17,
   longitude: -115.14,
 };
-
-function mockFetch(body: unknown, ok = true) {
-  const fn = vi.fn().mockResolvedValue({ ok, status: ok ? 200 : 500, json: async () => body });
-  vi.stubGlobal('fetch', fn);
-  return fn;
-}
-
-afterEach(() => vi.unstubAllGlobals());
 
 describe('fetchWeather', () => {
   it('requests Fahrenheit and mph for imperial and maps the response', async () => {

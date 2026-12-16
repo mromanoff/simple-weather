@@ -1,19 +1,15 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { Transition } from 'vue';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fakeBrowser } from 'wxt/testing/fake-browser';
+import { beforeEach, describe, expect, it } from 'vitest';
 import LocationSearch from '@/components/LocationSearch.vue';
 import App from '@/entrypoints/popup/App.vue';
 import { placeItem } from '@/utils/settings';
-import { forecastResponse, lasVegas } from './fixtures';
+import { forecastResponse, lasVegas, mockFetch } from './fixtures';
 
-let fetch: ReturnType<typeof vi.fn>;
+let fetch: ReturnType<typeof mockFetch>;
 beforeEach(() => {
-  fakeBrowser.reset();
-  fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => forecastResponse });
-  vi.stubGlobal('fetch', fetch);
+  fetch = mockFetch(forecastResponse);
 });
-afterEach(() => vi.unstubAllGlobals());
 
 describe('popup App', () => {
   it('asks for a place on first run, then shows its weather', async () => {
