@@ -62,7 +62,9 @@ body {
   margin: 0;
   width: var(--layout--width);
   height: var(--layout--height);
-  overflow: hidden;
+  /* Not `overflow: hidden`: it propagates to the popup window, which then can't scroll when
+     browser zoom (e.g. 200%) shrinks the visible area below the layout height. */
+  overflow-x: hidden;
   color: var(--text-color);
   background-color: var(--background-color);
   background-image: var(--background-image);
