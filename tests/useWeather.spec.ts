@@ -126,6 +126,21 @@ describe('useWeather', () => {
     stop();
   });
 
+  it('clears the stale flag once a later load finds fresh data', async () => {
+    await weatherItem.setValue(cached({ fetchedAt: 0 }));
+    mockFetch(() => Promise.reject(new TypeError('Failed to fetch')));
+    const { stale, stop } = run();
+    await flushPromises();
+    expect(stale.value).toBe(true);
+
+    await weatherItem.setValue(cached({ fetchedAt: Date.now() }));
+    await unitItem.setValue('metric');
+    await unitItem.setValue('imperial');
+    await flushPromises();
+    expect(stale.value).toBe(false);
+    stop();
+  });
+
   it('clears the old place’s weather while the new place loads', async () => {
     let resolve!: (v: unknown) => void;
     mockFetch(ok);

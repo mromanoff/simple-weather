@@ -89,6 +89,25 @@ describe('LocationSearch', () => {
     expect((input.element as HTMLInputElement).value).toBe('');
   });
 
+  it('closes stale suggestions as soon as the text changes, and ArrowUp wraps to the last', async () => {
+    vi.useFakeTimers();
+    mockFetch({ results: [paris, lyon] });
+    const wrapper = mount(LocationSearch, { props: { placeholder: '' } });
+    const input = wrapper.find('input');
+    await input.setValue('Par');
+    await vi.advanceTimersByTimeAsync(300);
+    await flushPromises();
+    expect(input.attributes('aria-expanded')).toBe('true');
+
+    await input.trigger('keydown', { key: 'ArrowUp' });
+    expect(input.attributes('aria-activedescendant')).toMatch(/option-1$/);
+
+    await input.setValue('Parm');
+    expect(input.attributes('aria-expanded')).toBe('false');
+    await input.trigger('keydown', { key: 'Enter' });
+    expect(wrapper.emitted('select')).toBeUndefined();
+  });
+
   it('does not search for a single character and says when nothing matches', async () => {
     vi.useFakeTimers();
     const fetch = mockFetch({});
