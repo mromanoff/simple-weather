@@ -88,6 +88,7 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 
 .App-main {
   min-height: 0;
+  overflow-y: auto;
 }
 
 .App-credit {

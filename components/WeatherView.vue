@@ -154,7 +154,7 @@ const view = computed(() => {
 }
 
 .WeatherView-separator {
-  margin: var(--space--large) calc(var(--space--large) * -1);
+  margin: var(--space--medium) calc(var(--space--large) * -1);
   color: var(--color--blue300);
 }
 
@@ -164,11 +164,11 @@ const view = computed(() => {
 
 .WeatherView-row {
   display: grid;
-  grid-template-columns: 1fr 42px 1fr;
-  gap: var(--space--medium);
+  grid-template-columns: 1fr 42px 1.3fr;
+  gap: var(--space--small);
   align-items: center;
   min-height: 24px;
-  margin-bottom: var(--space--medium);
+  margin-bottom: var(--space--small);
 }
 
 .WeatherView-row dd {

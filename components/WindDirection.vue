@@ -31,5 +31,6 @@ const compass = computed(() => compassDirection(props.degrees));
   align-items: center;
   justify-content: flex-end;
   gap: var(--space--xSmall);
+  white-space: nowrap;
 }
 </style>
