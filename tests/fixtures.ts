@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import type { Place } from '@/utils/api';
+import type { Place, Weather } from '@/utils/api';
 
 export const lasVegas: Place = {
   name: 'Las Vegas',
@@ -53,3 +53,24 @@ export function mockGeolocation(result: { coords: object } | { code: number }) {
     },
   });
 }
+
+/** A full Weather result for Las Vegas (imperial). */
+export const weather: Weather = {
+  place: lasVegas,
+  unit: 'imperial',
+  fetchedAt: 0,
+  timezone: 'America/Los_Angeles',
+  time: Date.UTC(2026, 11, 15, 20) / 1000,
+  sunrise: 0,
+  sunset: 0,
+  temperature: 51.6,
+  high: 58.1,
+  low: 40.2,
+  humidity: 30,
+  code: 45,
+  isDay: true,
+  windSpeed: 7.4,
+  windDirection: 200,
+  pressure: 1013.25,
+  visibility: 16093.44,
+};

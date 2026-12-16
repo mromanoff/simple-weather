@@ -41,7 +41,7 @@ const view = computed(() => {
     description,
     icon,
     details: [
-      { label: 'Wind', icon: 'wind', value: formatWindSpeed(w.windSpeed, w.unit), wind: true },
+      { label: 'Wind from', icon: 'wind', value: formatWindSpeed(w.windSpeed, w.unit), wind: true },
       { label: 'Humidity', icon: 'humidity', value: `${w.humidity}%` },
       { label: 'Pressure', icon: 'barometer', value: formatPressure(w.pressure, w.unit) },
       { label: 'Visibility', icon: 'mist', value: formatVisibility(w.visibility, w.unit) },

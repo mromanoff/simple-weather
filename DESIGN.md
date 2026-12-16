@@ -203,7 +203,7 @@ A 52px navy-raised field with a 1.5px navy-line border, 16px padding, sun caret,
 
 ### Detail cell
 
-The signature grid unit: a 32px monochrome Meteocon painted in `currentColor` through a luminance mask (always still), a 14px label, and a 16px medium value that never wraps. Wind adds an 18px rotating arrow before compass and speed; the arrow points where the wind blows to, while the compass letters (and the spoken text) say where it comes from.
+The signature grid unit: a 32px monochrome Meteocon painted in `currentColor` through a luminance mask (always still), a 14px label, and a 16px medium value that never wraps. Wind adds an 18px rotating arrow before compass and speed; see Wind direction below.
 
 ### Temperature block
 
@@ -238,3 +238,14 @@ Every focusable element shows a 2px solid sun outline at 2px offset.
 - **Don't** set the temperature in a hairline weight or the city in a heavy one; 300 and 500 are the limits.
 - **Don't** use `overflow: hidden` on the body; it blocks scrolling at 200% zoom.
 - **Don't** load fonts or images from a CDN; everything ships in the bundle.
+
+## Wind direction
+
+Decided once, so it is not reopened (the 2019 version left it ambiguous):
+
+- **The value is where the wind comes from**, in degrees clockwise from north. That is the meteorological convention, and what Open-Meteo's `wind_direction_10m` gives: 270° is a west wind. Compass letters (`W`) and the spoken text ("west, 7 mph") name that source.
+- **The row is labelled "Wind from"**, so "SSW 7 mph" reads as a source, not a destination.
+- **The arrow points where the wind is going** (the opposite bearing), as on weather maps: a west wind blows east, so the arrow points right. There is no single industry standard for the arrow (map apps differ, and even Windy's own surfaces disagree), so the label does the disambiguating.
+- The contract is tested in `tests/WindDirection.spec.ts`. Change the arrow, the label or the letters only together, and update that test and this section.
+
+Sources: [Penn State METEO 101, "Watching the Wind"](https://courses.ems.psu.edu/meteo101/node/2239) (direction is always the one the wind blows from), [Meteoblue](https://docs.meteoblue.com/en/weather-apis/forecast-api/forecast-data) and [Meteomatics](https://www.meteomatics.com/en/api/available-parameters/weather-parameter/standard-weather-parameters-wind/) (APIs documenting the same convention; Open-Meteo's own page lists only degrees), [Windy community thread on arrow direction](https://community.windy.com/topic/43201/wind-direction-arrow-wrong-180-in-weather-station-widget.).
