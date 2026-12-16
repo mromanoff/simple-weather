@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, type Component } from 'vue';
+import { computed } from 'vue';
 import type { Weather } from '@/utils/api';
 import {
   formatDate,
@@ -13,12 +13,6 @@ import LoadingSpinner from './LoadingSpinner.vue';
 import TemperatureLowHigh from './TemperatureLowHigh.vue';
 import WeatherIcon from './WeatherIcon.vue';
 import WindDirection from './WindDirection.vue';
-import HumidityIcon from './icons/ui/HumidityIcon.vue';
-import PressureIcon from './icons/ui/PressureIcon.vue';
-import SunriseIcon from './icons/ui/SunriseIcon.vue';
-import SunsetIcon from './icons/ui/SunsetIcon.vue';
-import VisibilityIcon from './icons/ui/VisibilityIcon.vue';
-import WindIcon from './icons/ui/WindIcon.vue';
 
 const props = defineProps<{
   weather: Weather | null;
@@ -40,12 +34,12 @@ const view = computed(() => {
     description,
     icon,
     details: [
-      { label: 'Humidity', icon: HumidityIcon, value: `${w.humidity}%` },
-      { label: 'Pressure', icon: PressureIcon, value: formatPressure(w.pressure, w.unit) },
-      { label: 'Visibility', icon: VisibilityIcon, value: formatVisibility(w.visibility, w.unit) },
-      { label: 'Sunrise', icon: SunriseIcon, value: formatTime(w.sunrise, w.timezone) },
-      { label: 'Sunset', icon: SunsetIcon, value: formatTime(w.sunset, w.timezone) },
-    ] satisfies { label: string; icon: Component; value: string }[],
+      { label: 'Humidity', icon: 'humidity', value: `${w.humidity}%` },
+      { label: 'Pressure', icon: 'barometer', value: formatPressure(w.pressure, w.unit) },
+      { label: 'Visibility', icon: 'mist', value: formatVisibility(w.visibility, w.unit) },
+      { label: 'Sunrise', icon: 'sunrise', value: formatTime(w.sunrise, w.timezone) },
+      { label: 'Sunset', icon: 'sunset', value: formatTime(w.sunset, w.timezone) },
+    ],
     wind: formatWindSpeed(w.windSpeed, w.unit),
   };
 });
@@ -84,12 +78,12 @@ const view = computed(() => {
     <dl class="WeatherView-details">
       <div class="WeatherView-row">
         <dt>Wind</dt>
-        <dd class="WeatherView-rowIcon"><WindIcon /></dd>
+        <dd class="WeatherView-rowIcon"><WeatherIcon name="wind" /></dd>
         <dd><WindDirection :degrees="weather!.windDirection" :speed="view.wind" /></dd>
       </div>
       <div v-for="row in view.details" :key="row.label" class="WeatherView-row">
         <dt>{{ row.label }}</dt>
-        <dd class="WeatherView-rowIcon"><component :is="row.icon" /></dd>
+        <dd class="WeatherView-rowIcon"><WeatherIcon :name="row.icon" /></dd>
         <dd>{{ row.value }}</dd>
       </div>
     </dl>
@@ -143,15 +137,10 @@ const view = computed(() => {
 }
 
 .WeatherView-icon {
-  position: relative;
-}
-
-.WeatherView-icon :deep(svg) {
-  position: absolute;
-  top: -24px;
-  left: -38px;
-  width: 180px;
-  height: 180px;
+  /* Meteocons draw inside generous padding, so the image overflows its 120px column. */
+  width: 170px;
+  height: 170px;
+  margin: -30px 0 0 -30px;
 }
 
 .WeatherView-separator {
@@ -179,7 +168,13 @@ const view = computed(() => {
 
 .WeatherView-row .WeatherView-rowIcon {
   text-align: center;
-  opacity: 0.7;
+}
+
+.WeatherView-rowIcon img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: -10px auto;
 }
 
 .WeatherView-error {

@@ -5,7 +5,7 @@
 A Chrome extension that shows the current weather for your city at a glance. Rebuilt in 2026 from a 2019 Vue 2 extension.
 
 - Current temperature, today's low and high, conditions, wind, humidity, pressure, visibility, sunrise and sunset
-- Animated weather icons with day and night themes
+- Animated [Meteocons](https://github.com/basmilius/meteocons-poc) weather icons for every Open-Meteo condition, day and night (still images when your system asks for reduced motion)
 - °C/°F, city search, and **Use my location**
 - **Vue 3 + TypeScript** (`<script setup>`), built with **Vite** through [WXT](https://wxt.dev)
 - **Manifest V3**, no background script, two permissions: `geolocation` and `storage`
@@ -40,4 +40,4 @@ To load a build by hand: open `chrome://extensions`, turn on Developer mode, cho
 
 ## Credits
 
-Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Place names by [BigDataCloud](https://www.bigdatacloud.com).
+Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Place names by [BigDataCloud](https://www.bigdatacloud.com). Weather icons: [Meteocons](https://github.com/basmilius/meteocons-poc) by Bas Milius (MIT, see `assets/meteocons/LICENSE`).
