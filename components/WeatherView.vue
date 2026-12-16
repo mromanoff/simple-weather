@@ -77,15 +77,17 @@ const view = computed(() => {
     <hr class="WeatherView-separator" />
 
     <dl class="WeatherView-details">
-      <div class="WeatherView-row">
+      <div class="WeatherView-cell">
         <dt>Wind</dt>
-        <dd class="WeatherView-rowIcon"><DetailIcon name="wind" /></dd>
-        <dd><WindDirection :degrees="weather!.windDirection" :speed="view.wind" /></dd>
+        <dd class="WeatherView-cellIcon"><DetailIcon name="wind" /></dd>
+        <dd class="WeatherView-cellValue">
+          <WindDirection :degrees="weather!.windDirection" :speed="view.wind" />
+        </dd>
       </div>
-      <div v-for="row in view.details" :key="row.label" class="WeatherView-row">
+      <div v-for="row in view.details" :key="row.label" class="WeatherView-cell">
         <dt>{{ row.label }}</dt>
-        <dd class="WeatherView-rowIcon"><DetailIcon :name="row.icon" /></dd>
-        <dd>{{ row.value }}</dd>
+        <dd class="WeatherView-cellIcon"><DetailIcon :name="row.icon" /></dd>
+        <dd class="WeatherView-cellValue">{{ row.value }}</dd>
       </div>
     </dl>
   </article>
@@ -93,25 +95,27 @@ const view = computed(() => {
 
 <style scoped>
 .WeatherView {
-  padding: 0 var(--space--large);
+  padding: 0 var(--space--large) var(--space--medium);
 }
 
 .WeatherView-date {
   position: absolute;
-  top: 1rem;
+  top: 1.25rem;
   margin: 0;
   font-size: var(--font-size--small);
 }
 
 .WeatherView-city {
-  font-size: var(--font-size--xLarge);
-  font-weight: var(--font-weight--normal);
+  font-size: var(--font-size--large);
+  font-weight: var(--font-weight--medium);
+  line-height: 1.75rem;
+  /* Long names wrap onto balanced lines; one very long word may break anywhere. */
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .WeatherView-area {
-  margin: 0 0 var(--space--large);
-  font-size: var(--font-size--large);
-  font-weight: var(--font-weight--light);
+  margin: var(--space--xSmall) 0 var(--space--large);
 }
 
 .WeatherView-main {
@@ -123,18 +127,21 @@ const view = computed(() => {
 .WeatherView-temp {
   display: flex;
   align-items: flex-start;
-  margin: 0;
-  font-size: 4rem;
+  margin: 0 0 var(--space--small);
+  font-size: var(--font-size--display);
+  font-weight: var(--font-weight--light);
   line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .WeatherView-symbol {
-  margin-top: 6px;
+  margin: 0.5rem 0 0 0.25rem;
   font-size: 2rem;
+  letter-spacing: 0;
 }
 
 .WeatherView-description {
-  margin: var(--space--medium) 0 0;
+  margin: var(--space--xSmall) 0 0;
 }
 
 .WeatherView-icon {
@@ -145,30 +152,49 @@ const view = computed(() => {
 }
 
 .WeatherView-separator {
-  margin: var(--space--medium) calc(var(--space--large) * -1);
-  color: var(--color--blue300);
+  margin: var(--space--xLarge) 0 var(--space--large);
 }
 
 .WeatherView-details {
-  margin: 0;
-}
-
-.WeatherView-row {
   display: grid;
-  grid-template-columns: 1fr 42px 1.3fr;
-  gap: var(--space--small);
-  align-items: center;
-  min-height: 24px;
-  margin-bottom: var(--space--small);
-}
-
-.WeatherView-row dd {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space--large);
   margin: 0;
-  text-align: right;
 }
 
-.WeatherView-row .WeatherView-rowIcon {
-  text-align: center;
+/* Icon on the left; label above value. */
+.WeatherView-cell {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: var(--space--small);
+  align-items: center;
+}
+
+.WeatherView-cell dt {
+  grid-area: 1 / 2;
+  font-size: var(--font-size--small);
+  line-height: 1.25rem;
+}
+
+.WeatherView-cell dd {
+  margin: 0;
+}
+
+.WeatherView-cellIcon {
+  grid-area: 1 / 1 / 3 / 2;
+}
+
+.WeatherView-cellIcon :deep(.DetailIcon) {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+
+.WeatherView-cellValue {
+  grid-area: 2 / 2;
+  font-weight: var(--font-weight--medium);
+  line-height: 1.5rem;
+  white-space: nowrap;
 }
 
 .WeatherView-error {
@@ -181,14 +207,20 @@ const view = computed(() => {
 }
 
 .WeatherView-errorTitle {
-  font-size: var(--font-size--xLarge);
-  font-weight: var(--font-weight--normal);
+  font-size: var(--font-size--large);
+  font-weight: var(--font-weight--medium);
 }
 
 .WeatherView-retry {
   justify-self: center;
+  min-height: 44px;
   padding: var(--space--small) var(--space--large);
-  background: var(--color--blue700);
-  border-radius: 4px;
+  font-weight: var(--font-weight--medium);
+  background: var(--color--tomato);
+  border-radius: var(--radius);
+}
+
+.WeatherView-retry:hover {
+  background: var(--color--tomato-dark);
 }
 </style>

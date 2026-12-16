@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T00:00:00Z",
+  "title": "Design System: Simple Weather",
+  "extensions": {
+    "colorMeta": {
+      "enamel-cream": { "role": "primary", "displayName": "Enamel Cream", "canonical": "#fff8ec", "tonalRamp": ["#2b2417", "#4d4535", "#736a58", "#9a917e", "#bfb7a5", "#ded7c7", "#f2ebdd", "#fff8ec"] },
+      "tomato": { "role": "primary", "displayName": "Tomato", "canonical": "#c2412d", "tonalRamp": ["#3a120b", "#5c1d12", "#7f2818", "#a3341f", "#c2412d", "#d9705f", "#eca597", "#fbe1db"] },
+      "tomato-dark": { "role": "primary", "displayName": "Tomato Dark", "canonical": "#a3341f" },
+      "sun": { "role": "secondary", "displayName": "Sun", "canonical": "#ffd77a", "tonalRamp": ["#3a2a05", "#5e4510", "#85631f", "#ab8232", "#d1a64c", "#f0c565", "#ffd77a", "#fff1cf"] },
+      "coral": { "role": "secondary", "displayName": "Coral", "canonical": "#ffb3a7" },
+      "enamel-navy": { "role": "neutral", "displayName": "Enamel Navy", "canonical": "#1e2550", "tonalRamp": ["#141938", "#1e2550", "#2a3266", "#3c4479", "#7a81bc", "#8a90bf", "#c3c6e2", "#eceef8"] },
+      "navy-raised": { "role": "neutral", "displayName": "Navy Raised", "canonical": "#2a3266" },
+      "navy-line": { "role": "neutral", "displayName": "Navy Line", "canonical": "#7a81bc" },
+      "cream-line": { "role": "neutral", "displayName": "Cream Line", "canonical": "rgb(255 248 236 / 55%)" },
+      "day-sky": { "role": "neutral", "displayName": "Day Sky", "canonical": "#2f5caf" },
+      "night-sky": { "role": "neutral", "displayName": "Night Sky", "canonical": "#333a70" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The current temperature only; unit symbol top-aligned at 32px." },
+      "headline": { "displayName": "Headline", "purpose": "City name (balanced wrap) and error title." },
+      "body": { "displayName": "Body", "purpose": "Area, description, input text; base size." },
+      "body-strong": { "displayName": "Body Strong", "purpose": "Detail values, low/high, button and unit labels." },
+      "label": { "displayName": "Label", "purpose": "Date, detail labels, search status; 500 for search label and settings title." },
+      "caption": { "displayName": "Caption", "purpose": "Data credits only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "screen-fade", "value": "opacity 0.3s ease", "purpose": "Vue out-in fade between weather and settings; none under prefers-reduced-motion." },
+      { "name": "theme-change", "value": "background-color 0.3s ease", "purpose": "Body ground shift between day, night and settings." },
+      { "name": "meteocon-smil", "value": "SMIL <animate*> in the SVG", "purpose": "Main weather icon animation; tags stripped under prefers-reduced-motion. Detail icons are always still." }
+    ],
+    "breakpoints": [],
+    "focus": { "value": "outline: 2px solid var(--color--sun); outline-offset: 2px", "purpose": "Every focusable element." },
+    "layout": { "popup": "375px x 594px", "rows": "56px nav / 1fr main (scrolls) / auto credit", "rail": "24px" }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled tomato action; the weather error state's Try again.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Try again</button>",
+      "css": ".ds-btn-primary { min-height: 44px; padding: 8px 24px; font: 500 16px/1.5 Rubik, system-ui, sans-serif; color: #fff8ec; background: #c2412d; border: none; border-radius: 8px; cursor: pointer; } .ds-btn-primary:hover { background: #a3341f; } .ds-btn-primary:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; } .ds-btn-primary:active { background: #a3341f; }"
+    },
+    {
+      "name": "Text Action",
+      "kind": "button",
+      "refersTo": "text-action",
+      "description": "Underlined cream action on settings (Use my location).",
+      "html": "<div class=\"ds-navy\"><button class=\"ds-text-action\" type=\"button\">Use my location</button></div>",
+      "css": ".ds-navy { padding: 24px; background: #1e2550; } .ds-text-action { min-height: 44px; padding: 8px 0; font: 500 16px/1.5 Rubik, system-ui, sans-serif; color: #fff8ec; background: transparent; border: none; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; } .ds-text-action:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; } .ds-text-action:disabled { cursor: progress; opacity: 0.7; }"
+    },
+    {
+      "name": "Unit Toggle",
+      "kind": "chip",
+      "refersTo": "unit-toggle",
+      "description": "Two-button °C/°F group on a raised navy panel; the active unit fills tomato.",
+      "html": "<div class=\"ds-navy\"><div class=\"ds-units\" role=\"group\" aria-label=\"Temperature unit\"><button class=\"ds-unit\" type=\"button\" aria-pressed=\"false\">°C</button><button class=\"ds-unit ds-unit--active\" type=\"button\" aria-pressed=\"true\">°F</button></div></div>",
+      "css": ".ds-navy { padding: 24px; background: #1e2550; } .ds-units { display: grid; grid-template-columns: 100px 100px; gap: 16px; justify-content: center; padding: 24px; background: #2a3266; border-radius: 8px; } .ds-unit { height: 44px; font: 500 16px/1.5 Rubik, system-ui, sans-serif; color: #fff8ec; background: transparent; border: 1.5px solid #7a81bc; border-radius: 8px; cursor: pointer; } .ds-unit:hover { border-color: #fff8ec; } .ds-unit:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; } .ds-unit--active, .ds-unit:active { background: #c2412d; border-color: #c2412d; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "City search combobox with label, raised navy field and tomato active option.",
+      "html": "<div class=\"ds-navy\"><label class=\"ds-label\" for=\"ds-q\">Search by city name</label><input id=\"ds-q\" class=\"ds-input\" type=\"search\" placeholder=\"Las Vegas, United States\"><ul class=\"ds-list\"><li class=\"ds-option ds-option--active\">Lisbon, Portugal</li><li class=\"ds-option\">Lismore, Australia</li></ul></div>",
+      "css": ".ds-navy { padding: 24px; background: #1e2550; color: #fff8ec; font: 400 16px/1.5 Rubik, system-ui, sans-serif; } .ds-label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; } .ds-input { box-sizing: border-box; width: 100%; height: 52px; padding: 16px; font: inherit; color: inherit; background: #2a3266; border: 1.5px solid #7a81bc; border-radius: 8px; caret-color: #ffd77a; } .ds-input:hover { border-color: rgb(255 248 236 / 55%); } .ds-input:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; } .ds-input::placeholder { color: #fff8ec; } .ds-input:focus::placeholder { color: transparent; } .ds-list { margin: 4px 0 0; padding: 0; list-style: none; overflow: hidden; background: #2a3266; border: 1.5px solid #7a81bc; border-radius: 8px; } .ds-option { padding: 8px 16px; cursor: pointer; } .ds-option--active, .ds-option:hover { background: #c2412d; }"
+    },
+    {
+      "name": "Nav Icon Button",
+      "kind": "nav",
+      "refersTo": "nav-icon-button",
+      "description": "40px transparent icon button in the 56px nav row (gear or back arrow).",
+      "html": "<div class=\"ds-sky\"><button class=\"ds-nav-btn\" type=\"button\" aria-label=\"Back to weather\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z\"/></svg></button></div>",
+      "css": ".ds-sky { padding: 8px 16px; background: #1e2550; } .ds-nav-btn { display: grid; place-items: center; width: 40px; height: 40px; color: #fff8ec; background: transparent; border: none; border-radius: 8px; cursor: pointer; } .ds-nav-btn:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; } .ds-nav-btn:active { opacity: 0.8; }"
+    },
+    {
+      "name": "Temperature Block",
+      "kind": "custom",
+      "description": "Signature: 88px light numeral with top-aligned symbol, sun low/high line, description, lettered on the sky.",
+      "html": "<div class=\"ds-sky\"><p class=\"ds-temp\">51<span class=\"ds-symbol\">°F</span></p><p class=\"ds-lowhigh\"><span>40° low</span><span aria-hidden=\"true\">·</span><span>58° high</span></p><p class=\"ds-desc\">Mainly clear</p></div>",
+      "css": ".ds-sky { padding: 24px; color: #fff8ec; background: #2f5caf; font: 400 16px/1.5 Rubik, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-temp { display: flex; align-items: flex-start; margin: 0 0 8px; font-size: 88px; font-weight: 300; line-height: 1; letter-spacing: -0.03em; } .ds-symbol { margin: 8px 0 0 4px; font-size: 32px; letter-spacing: 0; } .ds-lowhigh { display: flex; gap: 8px; margin: 0; color: #ffd77a; font-weight: 500; } .ds-desc { margin: 4px 0 0; }"
+    },
+    {
+      "name": "Detail Grid",
+      "kind": "card",
+      "description": "Signature: dashed cream rule then a 2-column grid of icon, label over value; no panel.",
+      "html": "<div class=\"ds-sky\"><hr class=\"ds-rule\"><dl class=\"ds-details\"><div class=\"ds-cell\"><dt>Humidity</dt><dd class=\"ds-icon\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z\"/></svg></dd><dd class=\"ds-value\">30%</dd></div><div class=\"ds-cell\"><dt>Visibility</dt><dd class=\"ds-icon\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 8h16v1.5H4zM4 11.25h16v1.5H4zM4 14.5h16V16H4z\"/></svg></dd><dd class=\"ds-value\">10 mi</dd></div></dl></div>",
+      "css": ".ds-sky { padding: 24px; color: #fff8ec; background: #2f5caf; font: 400 16px/1.5 Rubik, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-rule { height: 0; margin: 0 0 24px; border: 0; border-top: 1.5px dashed rgb(255 248 236 / 55%); } .ds-details { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0; } .ds-cell { display: grid; grid-template-columns: 32px 1fr; column-gap: 8px; align-items: center; } .ds-cell dt { grid-area: 1 / 2; font-size: 14px; line-height: 20px; } .ds-cell dd { margin: 0; } .ds-icon { grid-area: 1 / 1 / 3 / 2; } .ds-value { grid-area: 2 / 2; font-weight: 500; line-height: 24px; white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Enamel Sign on the Sky",
+    "overview": "The sky photo is the page. Over it, a warm, rounded face talks in enamel cream: a city, one big light temperature, an animated Meteocon, and a short grid of facts. Nothing on the weather screen sits in a panel or card; a dashed cream rule is the only divider. The settings screen trades the photo for deep enamel navy and lets tomato mark the one chosen or primary control, like the lettering and the accent of an old painted sign.\n\nThe system refuses the frosted-glass widget with hairline numerals and the boxed dashboard of tiles. It is a small everyday object read in two seconds, so type stays friendly (Rubik, 300 to 500), colour stays to four voices (cream, sun, tomato, navy), and the photo does the atmosphere.",
+    "keyCharacteristics": [
+      "Cream lettering straight on the photo, no panels on the weather screen.",
+      "One 88px light temperature carries the answer; everything else is 12 to 24px.",
+      "A single 24px left rail aligns every line of content.",
+      "Tomato appears only on the selected or primary control.",
+      "Flat: no shadows anywhere; depth comes from the photo and a tonal navy step."
+    ],
+    "rules": [
+      { "name": "The Lettering Rule", "body": "On the weather screen, text and icons are cream (or sun for low/high) directly on the photo; never put them in a panel, card or frosted box.", "section": "colors" },
+      { "name": "The One Tomato Rule", "body": "Tomato marks the one selected or primary control on a screen; it is never decoration, a border-only accent or a text colour.", "section": "colors" },
+      { "name": "The Tinted Day Rule", "body": "The day photo always carries its 38% black tint (`linear-gradient(rgb(0 0 0 / 38%) …)` layered over `bg-day.jpg`) so small cream and sun-yellow text hold 4.5:1 over the brightest clouds; set it with the separate `background-color` / `background-image` / `background-size` / `background-repeat` properties, since the shorthand breaks the layered gradient.", "section": "colors" },
+      { "name": "The No Shadow Rule", "body": "Separate layers by tone or a 1.5px line, never by a drop shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do letter the weather screen in Enamel Cream (#fff8ec) directly on the photo, with Sun (#ffd77a) reserved for the low/high line and focus.",
+      "Do keep the 38% black tint layered over the day photo and set backgrounds with separate `background-*` properties.",
+      "Do align content to the single 24px left rail and space on the 4px grid (4 / 8 / 16 / 24 / 32).",
+      "Do stay on the 12 / 14 / 16 / 24 / 88 type ladder in Rubik 300 to 500, with tabular numerals.",
+      "Do use the 8px radius and 1.5px borders for every settings control, and 44px minimum hit height for buttons.",
+      "Do respect reduced motion: no screen fade and Meteocon SMIL stripped."
+    ],
+    "donts": [
+      "Don't put panels, cards or frosted glass on the weather screen; the dashed cream rule is the only divider.",
+      "Don't use Tomato (#c2412d) for anything but the selected or primary control.",
+      "Don't add drop shadows.",
+      "Don't set the temperature in a hairline weight or the city in a heavy one; 300 and 500 are the limits.",
+      "Don't use `overflow: hidden` on the body; it blocks scrolling at 200% zoom.",
+      "Don't load fonts or images from a CDN; everything ships in the bundle."
+    ]
+  }
+}

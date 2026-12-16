@@ -13,8 +13,8 @@ const compass = computed(() => compassDirection(props.degrees));
     <svg
       class="WindDirection-arrow"
       :style="{ transform: `rotate(${degrees - 90}deg)` }"
-      width="24"
-      height="24"
+      width="18"
+      height="18"
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
@@ -29,7 +29,6 @@ const compass = computed(() => compassDirection(props.degrees));
 .WindDirection {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: var(--space--xSmall);
   white-space: nowrap;
 }

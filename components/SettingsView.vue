@@ -77,24 +77,27 @@ async function useMyLocation() {
 
 .SettingsView-title {
   position: absolute;
-  top: 1rem;
+  top: 1.25rem;
   left: 0;
   width: 100%;
   font-size: var(--font-size--small);
-  font-weight: var(--font-weight--normal);
+  font-weight: var(--font-weight--medium);
   text-align: center;
   pointer-events: none;
 }
 
 .SettingsView-units {
-  margin-bottom: var(--space--xLarge);
+  margin-bottom: var(--space--large);
 }
 
 .SettingsView-locate {
   align-self: flex-start;
   margin-top: var(--space--small);
+  min-height: 44px;
   padding: var(--space--small) 0;
+  font-weight: var(--font-weight--medium);
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .SettingsView-locate:disabled {
@@ -104,13 +107,12 @@ async function useMyLocation() {
 
 .SettingsView-error {
   margin: var(--space--small) 0 0;
-  color: var(--color--red300);
+  color: var(--color--coral);
   font-size: var(--font-size--small);
 }
 
 .SettingsView-footer {
   margin-top: auto;
-  margin-bottom: var(--space--large);
-  font-size: var(--font-size--xxSmall);
+  font-size: var(--font-size--xSmall);
 }
 </style>
