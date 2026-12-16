@@ -1,0 +1,166 @@
+<script setup lang="ts">
+import { computed, onScopeDispose, ref, useId, watch } from 'vue';
+import { searchCities, type Place } from '@/utils/api';
+
+defineProps<{ placeholder: string }>();
+const emit = defineEmits<{ select: [place: Place] }>();
+
+const id = useId();
+const query = ref('');
+const results = ref<Place[]>([]);
+const state = ref<'idle' | 'searching' | 'done' | 'error'>('idle');
+const active = ref(-1);
+let timer: ReturnType<typeof setTimeout> | undefined;
+let controller: AbortController | undefined;
+
+const open = computed(() => state.value === 'done' && results.value.length > 0);
+const status = computed(() => {
+  if (state.value === 'error') return 'Search failed. Check your connection.';
+  if (state.value !== 'done') return '';
+  const n = results.value.length;
+  return n ? `${n} ${n === 1 ? 'city' : 'cities'} found` : 'No matching cities';
+});
+
+const label = (p: Place) => [p.name, p.region, p.country].filter(Boolean).join(', ');
+
+watch(query, (text) => {
+  clearTimeout(timer);
+  controller?.abort();
+  active.value = -1;
+  // The geocoder returns nothing for fewer than 2 characters.
+  if (text.trim().length < 2) {
+    state.value = 'idle';
+    results.value = [];
+    return;
+  }
+  timer = setTimeout(async () => {
+    const { signal } = (controller = new AbortController());
+    state.value = 'searching';
+    try {
+      results.value = await searchCities(text.trim(), signal);
+      state.value = 'done';
+    } catch {
+      if (!signal.aborted) state.value = 'error';
+    }
+  }, 300);
+});
+
+onScopeDispose(() => {
+  clearTimeout(timer);
+  controller?.abort();
+});
+
+function choose(place: Place) {
+  emit('select', place);
+  query.value = '';
+}
+
+function onKeydown(event: KeyboardEvent) {
+  const n = results.value.length;
+  if (!open.value) {
+    // Reopen suggestions hidden by Escape.
+    if (event.key === 'ArrowDown' && n > 0) state.value = 'done';
+    return;
+  }
+  if (event.key === 'ArrowDown') active.value = (active.value + 1) % n;
+  else if (event.key === 'ArrowUp') active.value = (active.value - 1 + n) % n;
+  else if (event.key === 'Enter' && active.value >= 0) choose(results.value[active.value]!);
+  else if (event.key === 'Escape') {
+    state.value = 'idle';
+    active.value = -1;
+  } else return;
+  event.preventDefault();
+}
+</script>
+
+<template>
+  <div class="LocationSearch">
+    <label class="LocationSearch-label" :for="`${id}-input`">Search by city name</label>
+    <input
+      :id="`${id}-input`"
+      v-model="query"
+      class="LocationSearch-input"
+      type="search"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      :aria-expanded="open"
+      :aria-controls="`${id}-list`"
+      :aria-activedescendant="active >= 0 ? `${id}-option-${active}` : undefined"
+      :placeholder="placeholder"
+      @keydown="onKeydown"
+    />
+    <ul v-show="open" :id="`${id}-list`" class="LocationSearch-list" role="listbox">
+      <li
+        v-for="(place, i) in results"
+        :id="`${id}-option-${i}`"
+        :key="`${place.latitude},${place.longitude}`"
+        class="LocationSearch-option"
+        :class="{ 'LocationSearch-option--active': i === active }"
+        role="option"
+        :aria-selected="i === active"
+        @mousedown.prevent="choose(place)"
+      >
+        {{ label(place) }}
+      </li>
+    </ul>
+    <p class="LocationSearch-status" aria-live="polite">{{ status }}</p>
+  </div>
+</template>
+
+<style scoped>
+.LocationSearch {
+  position: relative;
+}
+
+.LocationSearch-label {
+  display: block;
+  margin-bottom: var(--space--small);
+  font-size: var(--font-size--small);
+}
+
+.LocationSearch-input {
+  width: 100%;
+  height: 56px;
+  padding: var(--space--medium);
+  border: 1px solid var(--color--grey700);
+}
+
+.LocationSearch-input::placeholder {
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.LocationSearch-input:focus::placeholder {
+  color: transparent;
+}
+
+.LocationSearch-list {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--color--grey800);
+  border: 1px solid var(--color--grey700);
+  border-top: none;
+}
+
+.LocationSearch-option {
+  padding: var(--space--small) var(--space--medium);
+  cursor: pointer;
+}
+
+.LocationSearch-option--active,
+.LocationSearch-option:hover {
+  background: var(--color--blue700);
+}
+
+.LocationSearch-status {
+  min-height: 1.4em;
+  margin: var(--space--xSmall) 0 0;
+  font-size: var(--font-size--small);
+  opacity: 0.8;
+}
+</style>

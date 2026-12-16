@@ -1,0 +1,375 @@
+/* Weather icon animations, ported as-is from the 2019 extension. */
+.icon_hold {
+  width: 100%;
+  height: auto;
+  text-align: center;
+}
+.cloudy {
+  animation: cloudy 5s ease-in-out infinite;
+}
+.cloudy1 {
+  animation: cloudy 7s ease-in-out infinite;
+}
+@keyframes cloudy {
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* -----   Sunny  -------  */
+.sunny {
+  animation: sunny 15s linear infinite;
+  -webkit-transform-origin: 50% 50%;
+}
+@keyframes sunny {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* -----   Shadow  -------  */
+.shadow {
+  animation: cloudy_shadow 5s ease-in-out infinite;
+  transform: scale(0.9);
+}
+@keyframes cloudy_shadow {
+  50% {
+    transform: translateY(10px) scale(1);
+    opacity: 0.05;
+  }
+}
+/*------Bolt---------*/
+.bolt {
+  position: absolute;
+  top: 63%;
+  left: 50%;
+  margin: -0.25em 0 0 -0.125em;
+  opacity: 0;
+  animation: lightning 2s linear infinite;
+}
+.bolt2 {
+  width: 0.5em;
+  height: 0.25em;
+  margin: -1.75em 0 0 -1.875em;
+  transform: translate(2.5em, 2.25em);
+  opacity: 0;
+  animation: lightning 1.5s linear infinite;
+}
+
+@keyframes lightning {
+  45% {
+    background: rgba(255, 255, 255, 0);
+    opacity: 0;
+  }
+  50% {
+    color: #ffeb3b;
+    background: #ffeb3b;
+    opacity: 1;
+  }
+  55% {
+    background: rgba(255, 255, 255, 0);
+    opacity: 0;
+  }
+}
+@keyframes lightning {
+  45% {
+    background: rgba(255, 255, 255, 0);
+    opacity: 0;
+  }
+  50% {
+    background: #ffeb3b;
+    opacity: 1;
+  }
+  55% {
+    background: rgba(255, 255, 255, 0);
+    opacity: 0;
+  }
+}
+
+/* RAINY */
+.rain {
+  animation: rain1 1s ease-in-out infinite;
+}
+
+.rain1 {
+  position: absolute;
+  opacity: 0;
+  animation: rain2 2s ease-in-out infinite;
+}
+
+.rain2 {
+  position: absolute;
+  opacity: 0;
+  animation: rain2 3s ease-in-out infinite;
+}
+
+.rain3 {
+  position: absolute;
+  opacity: 0;
+  animation: rain2 4s ease-in-out infinite;
+}
+.rain4 {
+  position: absolute;
+  animation: rain1 5s ease-in-out infinite;
+}
+
+.rain5 {
+  position: absolute;
+  opacity: 0;
+  animation: rain3 6s ease-in-out infinite;
+}
+
+@keyframes rain1 {
+  from {
+    transform: translateY(-30px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+}
+
+@keyframes rain2 {
+  from {
+    transform: translateY(-50px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(150px);
+    opacity: 0;
+  }
+}
+
+@keyframes rain3 {
+  from {
+    transform: translateY(-40px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+}
+.linn {
+  stroke-dasharray: 50;
+  animation: dash 15s linear infinite;
+}
+
+@keyframes dash {
+  from {
+    stroke-dashoffset: 1000;
+  }
+}
+.linn1 {
+  stroke-dasharray: 50;
+  animation: dash1 15s linear infinite;
+}
+
+@keyframes dash1 {
+  to {
+    stroke-dashoffset: 1000;
+  }
+}
+.rainbow {
+  animation: rainbow 5s linear infinite;
+}
+
+@keyframes rainbow {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* STARRY */
+@keyframes star {
+  to {
+    opacity: 0;
+  }
+  from {
+    opacity: 1;
+  }
+}
+.star {
+  animation-name: star;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-duration: 2s;
+  animation-direction: alternate;
+}
+@keyframes star1 {
+  to {
+    opacity: 0;
+  }
+  from {
+    opacity: 1;
+  }
+}
+.star1 {
+  animation-name: star1;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-duration: 3s;
+  animation-direction: alternate;
+}
+@keyframes star2 {
+  0% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.star2 {
+  animation-name: star2;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-duration: 5s;
+  animation-direction: alternate;
+}
+@keyframes moon {
+  50% {
+    transform: rotate(5deg);
+  }
+}
+.moon {
+  animation: moon 5s ease-in-out infinite;
+  transform: rotate(-5deg);
+  transform-origin: 0 50%;
+}
+.tornado {
+  animation-name: translateTornado1;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+  animation-duration: 3s;
+}
+
+.tornado1 {
+  animation-name: translateTornado1;
+}
+
+.tornado2 {
+  animation-name: translateTornado2;
+}
+
+.tornado3 {
+  animation-name: translateTornado3;
+}
+
+.tornado4 {
+  animation-name: translateTornado4;
+}
+
+.tornado5 {
+  animation-name: translateTornado5;
+}
+
+.tornado6 {
+  animation-name: translateTornado6;
+}
+/* Tornado */
+@keyframes translateTornado1 {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateX(30.997px);
+  }
+  75% {
+    transform: translateX(-30.997px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes translateTornado2 {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateX(60.002px);
+  }
+  75% {
+    transform: translateX(-60.002px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes translateTornado3 {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateX(20%);
+  }
+  75% {
+    transform: translateX(-20%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes translateTornado4 {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateX(80.999px);
+  }
+  75% {
+    transform: translateX(-80.999px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes translateTornado5 {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateX(40.003px);
+  }
+  75% {
+    transform: translateX(-40.003px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes translateTornado6 {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateX(90%);
+  }
+  75% {
+    transform: translateX(-90%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+/* Added 2026: respect the OS "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  .WeatherIcon * {
+    animation: none !important;
+  }
+}

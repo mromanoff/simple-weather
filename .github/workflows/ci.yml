@@ -24,3 +24,5 @@ jobs:
         with:
           name: simple-weather-chrome
           path: .output/*-chrome.zip
+          # .output is a hidden folder, which upload-artifact skips by default.
+          include-hidden-files: true

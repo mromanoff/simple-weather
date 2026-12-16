@@ -1,0 +1,152 @@
+import { flushPromises, mount } from '@vue/test-utils';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fakeBrowser } from 'wxt/testing/fake-browser';
+import LocationSearch from '@/components/LocationSearch.vue';
+import SettingsView from '@/components/SettingsView.vue';
+import { getCurrentPlace } from '@/utils/location';
+import { placeItem, unitItem } from '@/utils/settings';
+
+const paris = {
+  name: 'Paris',
+  admin1: 'Île-de-France',
+  country: 'France',
+  latitude: 48.85,
+  longitude: 2.35,
+};
+const lyon = {
+  name: 'Lyon',
+  admin1: 'Auvergne',
+  country: 'France',
+  latitude: 45.75,
+  longitude: 4.85,
+};
+
+function mockFetch(body: unknown) {
+  const fn = vi.fn().mockResolvedValue({ ok: true, json: async () => body });
+  vi.stubGlobal('fetch', fn);
+  return fn;
+}
+
+function mockGeolocation(result: { coords: object } | { code: number }) {
+  vi.stubGlobal('navigator', {
+    geolocation: {
+      getCurrentPosition: (ok: (p: unknown) => void, fail: (e: unknown) => void) =>
+        'coords' in result ? ok(result) : fail(result),
+    },
+  });
+}
+
+beforeEach(() => fakeBrowser.reset());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
+
+describe('LocationSearch', () => {
+  it('debounces, lists results and selects one with the keyboard', async () => {
+    vi.useFakeTimers();
+    const fetch = mockFetch({ results: [paris, lyon] });
+    const wrapper = mount(LocationSearch, { props: { placeholder: '' } });
+    const input = wrapper.find('input');
+
+    await input.setValue('Pa');
+    await input.setValue('Par');
+    await vi.advanceTimersByTimeAsync(300);
+    await flushPromises();
+
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(new URL(fetch.mock.calls[0]![0]).searchParams.get('name')).toBe('Par');
+    expect(wrapper.findAll('[role="option"]').map((o) => o.text())).toEqual([
+      'Paris, Île-de-France, France',
+      'Lyon, Auvergne, France',
+    ]);
+    expect(wrapper.text()).toContain('2 cities found');
+
+    await input.trigger('keydown', { key: 'ArrowDown' });
+    await input.trigger('keydown', { key: 'ArrowDown' });
+    expect(input.attributes('aria-activedescendant')).toMatch(/option-1$/);
+    await input.trigger('keydown', { key: 'Escape' });
+    expect(input.attributes('aria-activedescendant')).toBeUndefined();
+    expect(input.attributes('aria-expanded')).toBe('false');
+    await input.trigger('keydown', { key: 'ArrowDown' }); // reopens
+    await input.trigger('keydown', { key: 'ArrowDown' });
+    await input.trigger('keydown', { key: 'ArrowDown' });
+    await input.trigger('keydown', { key: 'Enter' });
+
+    expect(wrapper.emitted('select')![0]![0]).toMatchObject({ name: 'Lyon', latitude: 45.75 });
+    expect((input.element as HTMLInputElement).value).toBe('');
+  });
+
+  it('does not search for a single character and says when nothing matches', async () => {
+    vi.useFakeTimers();
+    const fetch = mockFetch({});
+    const wrapper = mount(LocationSearch, { props: { placeholder: '' } });
+
+    await wrapper.find('input').setValue('P');
+    await vi.advanceTimersByTimeAsync(300);
+    expect(fetch).not.toHaveBeenCalled();
+
+    await wrapper.find('input').setValue('Pzzz');
+    await vi.advanceTimersByTimeAsync(300);
+    await flushPromises();
+    expect(wrapper.text()).toContain('No matching cities');
+  });
+});
+
+describe('getCurrentPlace', () => {
+  it('names the position via reverse geocoding', async () => {
+    mockGeolocation({ coords: { latitude: 36.1, longitude: -115.1 } });
+    mockFetch({ city: 'Las Vegas', principalSubdivision: 'Nevada', countryName: 'United States' });
+    expect(await getCurrentPlace()).toMatchObject({ name: 'Las Vegas', latitude: 36.1 });
+  });
+
+  it('still returns the coordinates if naming fails', async () => {
+    mockGeolocation({ coords: { latitude: 36.1, longitude: -115.1 } });
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
+    expect(await getCurrentPlace()).toMatchObject({ name: 'Current location', latitude: 36.1 });
+  });
+
+  it('explains a denied permission', async () => {
+    mockGeolocation({ code: 1 });
+    await expect(getCurrentPlace()).rejects.toThrow('Location access is off');
+  });
+});
+
+describe('SettingsView', () => {
+  it('saves the unit', async () => {
+    const wrapper = mount(SettingsView);
+    await flushPromises();
+    expect(wrapper.find('[aria-label="Fahrenheit"]').attributes('aria-pressed')).toBe('true');
+
+    await wrapper.find('[aria-label="Celsius"]').trigger('click');
+    expect(await unitItem.getValue()).toBe('metric');
+    expect(wrapper.find('[aria-label="Celsius"]').attributes('aria-pressed')).toBe('true');
+  });
+
+  it('saves my location and returns to the weather', async () => {
+    mockGeolocation({ coords: { latitude: 36.1, longitude: -115.1 } });
+    mockFetch({ city: 'Las Vegas', principalSubdivision: 'Nevada', countryName: 'United States' });
+    const wrapper = mount(SettingsView);
+
+    await wrapper
+      .findAll('button')
+      .find((b) => b.text() === 'Use my location')!
+      .trigger('click');
+    await flushPromises();
+
+    expect(await placeItem.getValue()).toMatchObject({ name: 'Las Vegas', latitude: 36.1 });
+    expect(wrapper.emitted('done')).toHaveLength(1);
+  });
+
+  it('shows why my location failed', async () => {
+    mockGeolocation({ code: 3 });
+    const wrapper = mount(SettingsView);
+    await wrapper
+      .findAll('button')
+      .find((b) => b.text() === 'Use my location')!
+      .trigger('click');
+    await flushPromises();
+    expect(wrapper.find('[role="alert"]').text()).toContain('took too long');
+    expect(wrapper.emitted('done')).toBeUndefined();
+  });
+});
