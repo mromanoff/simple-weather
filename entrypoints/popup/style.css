@@ -68,6 +68,10 @@ body {
   transition: background-color 0.3s ease;
 }
 
+#app {
+  height: 100%;
+}
+
 h1,
 h2 {
   margin: 0;

@@ -1,20 +1,115 @@
 <script lang="ts" setup>
-// Placeholder popup for the scaffold; the weather UI is ported in a later phase.
+import { computed, ref, watchEffect } from 'vue';
+import SettingsView from '@/components/SettingsView.vue';
+import WeatherView from '@/components/WeatherView.vue';
+import ArrowBackIcon from '@/components/icons/ui/ArrowBackIcon.vue';
+import SettingsIcon from '@/components/icons/ui/SettingsIcon.vue';
+import { useWeather } from '@/composables/useWeather';
+
+const view = ref<'weather' | 'settings'>('weather');
+const { weather, status, refresh } = useWeather();
+
+// Day/night backgrounds follow the place's daylight; settings has its own dark theme.
+const theme = computed(() => {
+  if (view.value === 'settings') return 'settings';
+  return weather.value?.isDay === false ? 'night' : 'day';
+});
+watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 </script>
 
 <template>
-  <main class="popup">
-    <h1>Simple Weather</h1>
-    <p>
+  <div class="App">
+    <nav class="App-nav" :class="{ 'App-nav--back': view === 'settings' }">
+      <button
+        v-if="view === 'settings'"
+        type="button"
+        class="App-navButton"
+        aria-label="Back to weather"
+        @click="view = 'weather'"
+      >
+        <ArrowBackIcon />
+      </button>
+      <button
+        v-else
+        type="button"
+        class="App-navButton"
+        aria-label="Settings"
+        @click="view = 'settings'"
+      >
+        <SettingsIcon />
+      </button>
+    </nav>
+
+    <main class="App-main">
+      <Transition name="fade" mode="out-in">
+        <WeatherView
+          v-if="view === 'weather'"
+          :weather="weather"
+          :status="status"
+          @retry="refresh"
+        />
+        <SettingsView v-else @done="view = 'weather'" />
+      </Transition>
+    </main>
+
+    <!-- Open-Meteo data is CC BY 4.0: keep this credit visible. -->
+    <footer class="App-credit">
       Weather data by
       <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
-    </p>
-  </main>
+    </footer>
+  </div>
 </template>
 
 <style scoped>
-.popup {
-  width: 360px;
-  padding: 1rem;
+.App {
+  position: relative;
+  display: grid;
+  grid-template-rows: 50px 1fr auto;
+  height: 100%;
+}
+
+.App-nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: var(--space--medium);
+}
+
+.App-nav--back {
+  justify-content: flex-start;
+}
+
+.App-navButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+
+.App-main {
+  min-height: 0;
+}
+
+.App-credit {
+  padding: 0 var(--space--large) var(--space--small);
+  font-size: var(--font-size--xxSmall);
+  opacity: 0.8;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: none;
+  }
 }
 </style>
