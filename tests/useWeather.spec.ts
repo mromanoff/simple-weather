@@ -106,6 +106,17 @@ describe('useWeather', () => {
     stop();
   });
 
+  it('records whether a failed load was offline', async () => {
+    mockFetch(() => Promise.reject(new TypeError('Failed to fetch')));
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    const { failure, status, stop } = run();
+    await flushPromises();
+    expect(status.value).toBe('error');
+    expect(failure.value).toBe('offline');
+    online.mockRestore();
+    stop();
+  });
+
   it('keeps showing the stale cache if the refresh fails', async () => {
     await weatherItem.setValue(cached({ fetchedAt: 0 }));
     mockFetch(() => Promise.reject(new TypeError('Failed to fetch')));

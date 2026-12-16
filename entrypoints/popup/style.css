@@ -26,6 +26,8 @@
 :root {
   --layout--width: 375px;
   --layout--height: 594px;
+  /* The top bar: nav buttons, and each screen's date or title, are centred in this height. */
+  --layout--nav: 56px;
 
   --color--cream: #fff8ec;
   --color--cream-line: rgb(255 248 236 / 55%);

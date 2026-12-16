@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { useMyLocation } from '@/composables/useMyLocation';
+import { computed } from 'vue';
+import { usePlacePicker } from '@/composables/usePlacePicker';
 import { useStoredValue } from '@/composables/useStoredValue';
-import type { Place } from '@/utils/api';
 import { placeItem, unitItem } from '@/utils/settings';
 import CreditsFooter from './CreditsFooter.vue';
 import InlineError from './InlineError.vue';
+import LocateButton from './LocateButton.vue';
 import LocationSearch from './LocationSearch.vue';
 import UnitSelector from './UnitSelector.vue';
 
@@ -19,19 +19,7 @@ const placeLabel = computed(() =>
 
 // Picking a place takes the user straight back to its weather. The write finishes first, so
 // useWeather has already dropped the old city's weather when the weather screen returns.
-const saveError = ref('');
-async function select(next: Place) {
-  saveError.value = '';
-  try {
-    await placeItem.setValue(next);
-  } catch {
-    saveError.value = 'Couldn’t save your city. Try again.';
-    return;
-  }
-  emit('done');
-}
-
-const { locating, error: locationError, locate } = useMyLocation(select);
+const { save, error } = usePlacePicker(() => emit('done'));
 </script>
 
 <template>
@@ -40,18 +28,10 @@ const { locating, error: locationError, locate } = useMyLocation(select);
 
     <UnitSelector v-model="unit" class="SettingsView-units" />
 
-    <LocationSearch :placeholder="placeLabel" @select="select" />
+    <LocationSearch :placeholder="placeLabel" @select="save" />
 
-    <button
-      type="button"
-      class="SettingsView-locate"
-      :disabled="locating"
-      :aria-busy="locating"
-      @click="locate"
-    >
-      {{ locating ? 'Finding your location…' : 'Use my location' }}
-    </button>
-    <InlineError v-if="locationError || saveError">{{ locationError || saveError }}</InlineError>
+    <LocateButton class="SettingsView-locate" @found="save" />
+    <InlineError v-if="error">{{ error }}</InlineError>
 
     <CreditsFooter />
   </section>
@@ -69,12 +49,15 @@ const { locating, error: locationError, locate } = useMyLocation(select);
 
 .SettingsView-title {
   position: absolute;
-  top: 1.25rem;
+  top: 0;
   left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
+  height: var(--layout--nav);
   font-size: var(--font-size--small);
   font-weight: var(--font-weight--medium);
-  text-align: center;
   pointer-events: none;
 }
 

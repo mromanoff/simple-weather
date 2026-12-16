@@ -8,7 +8,7 @@ import SettingsIcon from '@/components/icons/ui/SettingsIcon.vue';
 import { useWeather } from '@/composables/useWeather';
 
 const view = ref<'weather' | 'settings'>('weather');
-const { weather, status, stale, refreshing, isDay, refresh } = useWeather();
+const { weather, status, stale, refreshing, isDay, failure, refresh } = useWeather();
 
 // A swapped-out button leaves focus on <body>; put it on the new screen's heading instead.
 function focusHeading(el: Element) {
@@ -56,6 +56,7 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
           :status="status"
           :stale="stale"
           :refreshing="refreshing"
+          :failure="failure"
           @retry="refresh"
         />
         <SettingsView v-else @done="view = 'weather'" />
@@ -68,7 +69,7 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 .App {
   position: relative;
   display: grid;
-  grid-template-rows: 56px 1fr;
+  grid-template-rows: var(--layout--nav) 1fr;
   height: 100%;
 }
 

@@ -15,9 +15,8 @@ const style = computed(() => ({ '--icon': `url("${maskSrc(props.name)}")` }));
 <style scoped>
 .DetailIcon {
   display: block;
-  width: 44px;
-  height: 44px;
-  margin: -10px auto;
+  width: 32px;
+  height: 32px;
   background-color: currentColor;
   mask: var(--icon) center / contain no-repeat luminance;
 }

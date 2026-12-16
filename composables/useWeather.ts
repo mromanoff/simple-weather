@@ -17,6 +17,8 @@ export function useWeather() {
   // `stale`: the last refresh failed, so the result on screen is older than it should be.
   const stale = ref(false);
   const refreshing = ref(false);
+  // Why the last load failed, judged when it failed (not guessed again at render time).
+  const failure = ref<'offline' | 'service'>('service');
   // Last known daylight, so the theme doesn't flash the day photo at night while weather loads.
   const isDay = ref(true);
   let controller: AbortController | undefined;
@@ -67,6 +69,7 @@ export function useWeather() {
     } catch {
       if (signal.aborted) return;
       refreshing.value = false;
+      failure.value = navigator.onLine === false ? 'offline' : 'service';
       // A failed refresh keeps the stale result on screen; with nothing to show, it's an error.
       if (usable) stale.value = true;
       else {
@@ -98,5 +101,5 @@ export function useWeather() {
   });
 
   load();
-  return { weather, status, stale, refreshing, isDay, refresh: () => load(true) };
+  return { weather, status, stale, refreshing, isDay, failure, refresh: () => load(true) };
 }
