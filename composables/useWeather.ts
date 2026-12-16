@@ -1,5 +1,6 @@
 import { onScopeDispose, ref, shallowRef } from 'vue';
 import { fetchWeather, type Place, type Weather } from '@/utils/api';
+import { failureKind } from '@/utils/network';
 import { placeItem, unitItem, weatherItem } from '@/utils/settings';
 
 // Open-Meteo refreshes current conditions every 15 minutes.
@@ -69,7 +70,7 @@ export function useWeather() {
     } catch {
       if (signal.aborted) return;
       refreshing.value = false;
-      failure.value = navigator.onLine === false ? 'offline' : 'service';
+      failure.value = failureKind();
       // A failed refresh keeps the stale result on screen; with nothing to show, it's an error.
       if (usable) stale.value = true;
       else {

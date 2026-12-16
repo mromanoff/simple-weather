@@ -32,6 +32,11 @@ describe('WeatherView', () => {
     expect(wrapper.find('[role="status"]').text()).toContain('Loading weather');
   });
 
+  it('says what is loading, in words as well as for screen readers', () => {
+    const wrapper = mount(WeatherView, { props: { weather: null, status: 'loading' } });
+    expect(wrapper.get('.Spinner-text').text()).toBe('Loading weather…');
+  });
+
   it('shows an error with a retry button', async () => {
     const wrapper = mount(WeatherView, { props: { weather: null, status: 'error' } });
     expect(wrapper.find('[role="alert"]').exists()).toBe(true);

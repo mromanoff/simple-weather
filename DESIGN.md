@@ -195,7 +195,7 @@ One radius: 8px (`--radius`) on every control, panel, input, listbox and nav but
 
 ### Unit toggle
 
-A navy-raised panel (24px padding, 8px radius) holding two 100 x 44px buttons with a 1.5px navy-line border. Hover brightens the border to cream; the active unit fills tomato with a tomato border and carries `aria-pressed="true"`.
+A "Temperature" caption (14px medium, the same `.field-label` as the search field) above two equal-width 44px buttons with a 1.5px navy-line border, no panel. Hover brightens the border to cream; the active unit fills tomato with a tomato border and carries `aria-pressed="true"`.
 
 ### Search input (combobox)
 

@@ -6,16 +6,17 @@ import { getCurrentPlace } from '@/utils/location';
 export function useMyLocation(onFound: (place: Place) => void) {
   const locating = ref(false);
   const error = ref('');
-  // A lookup can take seconds; if the screen goes away meanwhile, drop its result.
-  let disposed = false;
-  onScopeDispose(() => (disposed = true));
+  // A lookup can take seconds; if the screen goes away meanwhile, cancel it and drop its result.
+  const controller = new AbortController();
+  const { signal } = controller;
+  onScopeDispose(() => controller.abort());
 
   async function locate() {
     locating.value = true;
     error.value = '';
     try {
-      const here = await getCurrentPlace();
-      if (!disposed) onFound(here);
+      const here = await getCurrentPlace(signal);
+      if (!signal.aborted) onFound(here);
     } catch (e) {
       error.value = (e as Error).message; // already worded for the user
     } finally {

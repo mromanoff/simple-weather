@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useId } from 'vue';
 import type { Unit } from '@/utils/format';
 
 const unit = defineModel<Unit>({ required: true });
+const labelId = useId();
 
 const options: { value: Unit; label: string; name: string }[] = [
   { value: 'metric', label: '°C', name: 'Celsius' },
@@ -10,31 +12,30 @@ const options: { value: Unit; label: string; name: string }[] = [
 </script>
 
 <template>
-  <div class="UnitSelector" role="group" aria-label="Temperature unit">
-    <button
-      v-for="option in options"
-      :key="option.value"
-      type="button"
-      class="UnitSelector-button"
-      :class="{ 'UnitSelector-button--active': unit === option.value }"
-      :aria-pressed="unit === option.value"
-      :aria-label="option.name"
-      @click="unit = option.value"
-    >
-      {{ option.label }}
-    </button>
+  <div role="group" :aria-labelledby="labelId">
+    <span :id="labelId" class="field-label">Temperature</span>
+    <div class="UnitSelector">
+      <button
+        v-for="option in options"
+        :key="option.value"
+        type="button"
+        class="UnitSelector-button"
+        :class="{ 'UnitSelector-button--active': unit === option.value }"
+        :aria-pressed="unit === option.value"
+        :aria-label="option.name"
+        @click="unit = option.value"
+      >
+        {{ option.label }}
+      </button>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .UnitSelector {
   display: grid;
-  grid-template-columns: 100px 100px;
-  gap: var(--space--medium);
-  justify-content: center;
-  padding: var(--space--large);
-  background: var(--color--navy-raised);
-  border-radius: var(--radius);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space--small);
 }
 
 .UnitSelector-button {

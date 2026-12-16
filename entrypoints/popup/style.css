@@ -144,6 +144,14 @@ button {
   transition: background-color 0.12s ease;
 }
 
+/* The small medium-weight caption above a settings control. */
+.field-label {
+  display: block;
+  margin-bottom: var(--space--small);
+  font-size: var(--font-size--small);
+  font-weight: var(--font-weight--medium);
+}
+
 button:disabled {
   cursor: progress;
 }
