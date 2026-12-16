@@ -29,12 +29,11 @@ describe('popup App', () => {
     wrapper.unmount();
   });
 
-  it('shows the weather for the saved place with the Open-Meteo credit', async () => {
+  it('shows the weather for the saved place', async () => {
     await placeItem.setValue(lasVegas);
     const wrapper = mount(App, { attachTo: document.body });
     await flushPromises();
     expect(wrapper.find('h1').text()).toBe('Las Vegas');
-    expect(wrapper.find('a[href="https://open-meteo.com/"]').exists()).toBe(true);
     expect(document.documentElement.getAttribute('theme')).toBe('day');
     wrapper.unmount();
   });
@@ -47,6 +46,8 @@ describe('popup App', () => {
     await wrapper.find('[aria-label="Settings"]').trigger('click');
     await flushPromises();
     expect(wrapper.find('h1').text()).toBe('Settings');
+    // Open-Meteo is CC BY 4.0: its credit lives on the settings screen.
+    expect(wrapper.find('a[href="https://open-meteo.com/"]').exists()).toBe(true);
     expect(document.documentElement.getAttribute('theme')).toBe('settings');
 
     await wrapper.find('[aria-label="Back to weather"]').trigger('click');

@@ -167,7 +167,7 @@ The ladder is closed: 12 / 14 / 16 / 24 / 88 (plus the 32px symbol). Weights are
 
 ## Layout
 
-A fixed 375 x 594px popup in three rows: a 56px nav row, a scrolling main area, and the credit footer. Content hangs on one 24px left rail (`--space--large`); the nav row uses 16px side padding so the 40px icon buttons align optically. The date (weather) and title (settings) sit absolutely at 20px from the top inside the nav row.
+A fixed 375 x 594px popup in two rows: a 56px nav row and a scrolling main area (the credit line lives inside the settings and welcome screens). Content hangs on one 24px left rail (`--space--large`); the nav row uses 16px side padding so the 40px icon buttons align optically. The date (weather) and title (settings) sit absolutely at 20px from the top inside the nav row.
 
 The weather screen stacks: date, city and area (24px gap below), a two-column main (`1fr 120px`, 16px gap) with temperature, low/high and description left and the 170px icon overflowing its 120px column, a dashed rule (32px above, 24px below), then a 2 x 3 detail grid with 24px gaps where each cell is a 32px icon left of a label-over-value stack.
 

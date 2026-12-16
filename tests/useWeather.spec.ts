@@ -117,10 +117,12 @@ describe('useWeather', () => {
   it('keeps showing the stale cache if the refresh fails', async () => {
     await weatherItem.setValue(cached({ fetchedAt: 0 }));
     mockFetch(() => Promise.reject(new TypeError('Failed to fetch')));
-    const { status, weather, stop } = run();
+    const { status, weather, stale, refreshing, stop } = run();
     await flushPromises();
     expect(status.value).toBe('ready');
     expect(weather.value?.temperature).toBe(99);
+    expect(stale.value).toBe(true);
+    expect(refreshing.value).toBe(false);
     stop();
   });
 

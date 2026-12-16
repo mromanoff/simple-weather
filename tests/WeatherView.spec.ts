@@ -39,6 +39,32 @@ describe('WeatherView', () => {
     expect(wrapper.emitted('retry')).toHaveLength(1);
   });
 
+  it('says offline when the browser is offline, otherwise blames the service', () => {
+    const online = vi.spyOn(navigator, 'onLine', 'get');
+    online.mockReturnValue(false);
+    const props = { weather: null, status: 'error' as const };
+    expect(mount(WeatherView, { props }).text()).toContain('offline');
+    online.mockReturnValue(true);
+    expect(mount(WeatherView, { props }).text()).toContain('didn’t respond');
+    online.mockRestore();
+  });
+
+  it('shows when the weather was updated and refreshes on tap', async () => {
+    const wrapper = mount(WeatherView, {
+      props: { weather: { ...weather, fetchedAt: Date.UTC(2026, 11, 15, 20, 5) }, status: 'ready' },
+    });
+    const button = wrapper.get('button[aria-label="Refresh weather"]');
+    expect(button.text()).toMatch(/^Updated 12:05/);
+    await button.trigger('click');
+    expect(wrapper.emitted('retry')).toHaveLength(1);
+
+    await wrapper.setProps({ stale: true });
+    expect(button.text()).toContain('Couldn’t update');
+    await wrapper.setProps({ refreshing: true });
+    expect(button.text()).toBe('Updating…');
+    expect(button.attributes('disabled')).toBeDefined();
+  });
+
   it('renders the weather', () => {
     const text = mount(WeatherView, { props: { weather, status: 'ready' } }).text();
     for (const expected of [
