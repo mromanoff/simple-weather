@@ -4,6 +4,7 @@ import { useMyLocation } from '@/composables/useMyLocation';
 import { useStoredValue } from '@/composables/useStoredValue';
 import type { Place } from '@/utils/api';
 import { placeItem, unitItem } from '@/utils/settings';
+import CreditsFooter from './CreditsFooter.vue';
 import LocationSearch from './LocationSearch.vue';
 import UnitSelector from './UnitSelector.vue';
 
@@ -43,10 +44,7 @@ const { locating, error: locationError, locate } = useMyLocation(select);
     </button>
     <p v-if="locationError" class="SettingsView-error" role="alert">{{ locationError }}</p>
 
-    <footer class="SettingsView-footer">
-      Location names by
-      <a href="https://www.bigdatacloud.com" target="_blank" rel="noopener">BigDataCloud</a>
-    </footer>
+    <CreditsFooter />
   </section>
 </template>
 
@@ -92,10 +90,5 @@ const { locating, error: locationError, locate } = useMyLocation(select);
   margin: var(--space--small) 0 0;
   color: var(--color--coral);
   font-size: var(--font-size--small);
-}
-
-.SettingsView-footer {
-  margin-top: auto;
-  font-size: var(--font-size--xSmall);
 }
 </style>

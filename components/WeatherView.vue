@@ -18,9 +18,15 @@ import WindDirection from './WindDirection.vue';
 const props = defineProps<{
   weather: Weather | null;
   status: 'loading' | 'ready' | 'error';
+  /** the last refresh failed; the weather shown is older than it should be */
+  stale?: boolean;
+  refreshing?: boolean;
 }>();
 
 defineEmits<{ retry: [] }>();
+
+// Read when the error screen renders, so it reflects the connection at that moment.
+const offline = computed(() => props.status === 'error' && navigator.onLine === false);
 
 const view = computed(() => {
   const w = props.weather;
@@ -28,6 +34,7 @@ const view = computed(() => {
   const { description, icon } = describeWeather(w.code, w.isDay);
   return {
     date: formatDate(w.time, w.timezone),
+    updated: formatTime(w.fetchedAt / 1000, w.timezone),
     city: w.place.name,
     area: [w.place.region, w.place.country].filter(Boolean).join(', '),
     temperature: Math.round(w.temperature),
@@ -51,12 +58,30 @@ const view = computed(() => {
 
   <div v-else-if="!view" class="WeatherView-error" role="alert">
     <h1 class="WeatherView-errorTitle">Weather unavailable</h1>
-    <p>Couldn’t reach the weather service. Check your connection, then try again.</p>
+    <p v-if="offline">You’re offline. Connect to the internet, then try again.</p>
+    <p v-else>The weather service didn’t respond. Try again in a moment.</p>
     <button class="WeatherView-retry" type="button" @click="$emit('retry')">Try again</button>
   </div>
 
   <article v-else class="WeatherView">
-    <p class="WeatherView-date">{{ view.date }}</p>
+    <div class="WeatherView-date">
+      {{ view.date }}
+      <button
+        type="button"
+        class="WeatherView-updated"
+        :disabled="refreshing"
+        aria-label="Refresh weather"
+        @click="$emit('retry')"
+      >
+        {{
+          refreshing
+            ? 'Updating…'
+            : stale
+              ? `Couldn’t update · last ${view.updated}`
+              : `Updated ${view.updated}`
+        }}
+      </button>
+    </div>
 
     <header class="WeatherView-location">
       <h1 class="WeatherView-city">{{ view.city }}</h1>
@@ -101,8 +126,21 @@ const view = computed(() => {
 .WeatherView-date {
   position: absolute;
   top: 1.25rem;
-  margin: 0;
   font-size: var(--font-size--small);
+}
+
+.WeatherView-updated {
+  /* Padding grows the tap target toward 44px without moving the text. */
+  margin: -12px 0 -12px var(--space--xSmall);
+  padding: 12px var(--space--xSmall);
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.WeatherView-updated:disabled {
+  cursor: progress;
+  text-decoration: none;
 }
 
 .WeatherView-city {

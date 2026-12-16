@@ -14,12 +14,16 @@ const samePlace = (a: Place, b: Place) => a.latitude === b.latitude && a.longitu
 export function useWeather() {
   const weather = shallowRef<Weather | null>(null);
   const status = ref<'loading' | 'ready' | 'error' | 'unset'>('loading');
+  // `stale`: the last refresh failed, so the result on screen is older than it should be.
+  const stale = ref(false);
+  const refreshing = ref(false);
   let controller: AbortController | undefined;
 
   async function load(force = false) {
     controller?.abort();
     const { signal } = (controller = new AbortController());
     let usable: Weather | null = null;
+    refreshing.value = false;
 
     try {
       const [place, unit, cached] = await Promise.all([
@@ -47,16 +51,21 @@ export function useWeather() {
         status.value = 'loading';
       }
 
+      refreshing.value = true;
       const fresh = await fetchWeather(place, unit, signal);
       if (signal.aborted) return;
       weather.value = fresh;
+      stale.value = false;
+      refreshing.value = false;
       status.value = 'ready';
       // The cache only speeds up the next open; failing to write it shouldn't fail this load.
       weatherItem.setValue(fresh).catch(() => {});
     } catch {
       if (signal.aborted) return;
+      refreshing.value = false;
       // A failed refresh keeps the stale result on screen; with nothing to show, it's an error.
-      if (!usable) {
+      if (usable) stale.value = true;
+      else {
         weather.value = null;
         status.value = 'error';
       }
@@ -70,5 +79,5 @@ export function useWeather() {
   });
 
   load();
-  return { weather, status, refresh: () => load(true) };
+  return { weather, status, stale, refreshing, refresh: () => load(true) };
 }

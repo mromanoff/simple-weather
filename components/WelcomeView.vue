@@ -2,6 +2,7 @@
 import { useMyLocation } from '@/composables/useMyLocation';
 import type { Place } from '@/utils/api';
 import { placeItem } from '@/utils/settings';
+import CreditsFooter from './CreditsFooter.vue';
 import LocationSearch from './LocationSearch.vue';
 
 // Saving the place is all it takes: useWeather watches it and loads the weather.
@@ -32,10 +33,7 @@ const { locating, error, locate } = useMyLocation(choose);
 
     <LocationSearch placeholder="Paris, Tokyo…" @select="choose" />
 
-    <footer class="WelcomeView-footer">
-      Location names by
-      <a href="https://www.bigdatacloud.com" target="_blank" rel="noopener">BigDataCloud</a>
-    </footer>
+    <CreditsFooter />
   </section>
 </template>
 
@@ -87,10 +85,5 @@ const { locating, error, locate } = useMyLocation(choose);
 .WelcomeView-or {
   width: 100%;
   margin: var(--space--large) 0;
-}
-
-.WelcomeView-footer {
-  margin-top: auto;
-  font-size: var(--font-size--xSmall);
 }
 </style>

@@ -8,7 +8,7 @@ import SettingsIcon from '@/components/icons/ui/SettingsIcon.vue';
 import { useWeather } from '@/composables/useWeather';
 
 const view = ref<'weather' | 'settings'>('weather');
-const { weather, status, refresh } = useWeather();
+const { weather, status, stale, refreshing, refresh } = useWeather();
 
 // Day/night backgrounds follow the place's daylight; settings has its own dark theme.
 const theme = computed(() => {
@@ -49,17 +49,13 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
           v-else-if="view === 'weather'"
           :weather="weather"
           :status="status"
+          :stale="stale"
+          :refreshing="refreshing"
           @retry="refresh"
         />
         <SettingsView v-else @done="view = 'weather'" />
       </Transition>
     </main>
-
-    <!-- Open-Meteo data is CC BY 4.0: keep this credit visible. -->
-    <footer class="App-credit">
-      Weather data by
-      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
-    </footer>
   </div>
 </template>
 
@@ -67,7 +63,7 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 .App {
   position: relative;
   display: grid;
-  grid-template-rows: 56px 1fr auto;
+  grid-template-rows: 56px 1fr;
   height: 100%;
 }
 
@@ -93,11 +89,6 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 .App-main {
   min-height: 0;
   overflow-y: auto;
-}
-
-.App-credit {
-  padding: var(--space--small) var(--space--large) var(--space--medium);
-  font-size: var(--font-size--xSmall);
 }
 
 .fade-enter-active,
