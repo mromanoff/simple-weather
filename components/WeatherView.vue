@@ -41,13 +41,13 @@ const view = computed(() => {
     description,
     icon,
     details: [
+      { label: 'Wind', icon: 'wind', value: formatWindSpeed(w.windSpeed, w.unit), wind: true },
       { label: 'Humidity', icon: 'humidity', value: `${w.humidity}%` },
       { label: 'Pressure', icon: 'barometer', value: formatPressure(w.pressure, w.unit) },
       { label: 'Visibility', icon: 'mist', value: formatVisibility(w.visibility, w.unit) },
       { label: 'Sunrise', icon: 'sunrise', value: formatTime(w.sunrise, w.timezone) },
       { label: 'Sunset', icon: 'sunset', value: formatTime(w.sunset, w.timezone) },
     ],
-    wind: formatWindSpeed(w.windSpeed, w.unit),
   };
 });
 </script>
@@ -103,17 +103,13 @@ const view = computed(() => {
     <hr class="WeatherView-separator" />
 
     <dl class="WeatherView-details">
-      <div class="WeatherView-cell">
-        <dt>Wind</dt>
-        <dd class="WeatherView-cellIcon"><DetailIcon name="wind" /></dd>
-        <dd class="WeatherView-cellValue">
-          <WindDirection :degrees="weather!.windDirection" :speed="view.wind" />
-        </dd>
-      </div>
       <div v-for="row in view.details" :key="row.label" class="WeatherView-cell">
         <dt>{{ row.label }}</dt>
         <dd class="WeatherView-cellIcon"><DetailIcon :name="row.icon" /></dd>
-        <dd class="WeatherView-cellValue">{{ row.value }}</dd>
+        <dd class="WeatherView-cellValue">
+          <WindDirection v-if="row.wind" :degrees="weather!.windDirection" :speed="row.value" />
+          <template v-else>{{ row.value }}</template>
+        </dd>
       </div>
     </dl>
   </article>

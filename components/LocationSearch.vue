@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, ref, useId, watch } from 'vue';
 import { searchCities, type Place } from '@/utils/api';
+import { failureKind } from '@/utils/network';
 
 defineProps<{ placeholder: string }>();
 const emit = defineEmits<{ select: [place: Place] }>();
@@ -9,6 +10,7 @@ const id = useId();
 const query = ref('');
 const results = ref<Place[]>([]);
 const state = ref<'idle' | 'searching' | 'done' | 'error'>('idle');
+const failure = ref<'offline' | 'service'>('service');
 const active = ref(-1);
 let timer: ReturnType<typeof setTimeout> | undefined;
 let controller: AbortController | undefined;
@@ -16,7 +18,9 @@ let controller: AbortController | undefined;
 const open = computed(() => state.value === 'done' && results.value.length > 0);
 const status = computed(() => {
   if (state.value === 'error')
-    return 'Search failed. Check your connection, then edit the text to retry.';
+    return failure.value === 'offline'
+      ? 'You’re offline. Connect to the internet, then edit the text to retry.'
+      : 'Search is unavailable right now. Edit the text to retry.';
   if (state.value !== 'done') return '';
   const n = results.value.length;
   return n
@@ -44,7 +48,9 @@ watch(query, (text) => {
       results.value = await searchCities(text.trim(), signal);
       state.value = 'done';
     } catch {
-      if (!signal.aborted) state.value = 'error';
+      if (signal.aborted) return;
+      failure.value = failureKind();
+      state.value = 'error';
     }
   }, 300);
 });
@@ -81,7 +87,7 @@ function onKeydown(event: KeyboardEvent) {
 
 <template>
   <div class="LocationSearch">
-    <label class="LocationSearch-label" :for="`${id}-input`">Search by city name</label>
+    <label class="field-label" :for="`${id}-input`">Search by city name</label>
     <input
       :id="`${id}-input`"
       v-model="query"
@@ -119,13 +125,6 @@ function onKeydown(event: KeyboardEvent) {
 <style scoped>
 .LocationSearch {
   position: relative;
-}
-
-.LocationSearch-label {
-  display: block;
-  margin-bottom: var(--space--small);
-  font-size: var(--font-size--small);
-  font-weight: var(--font-weight--medium);
 }
 
 .LocationSearch-input {

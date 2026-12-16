@@ -91,6 +91,14 @@ describe('searchCities', () => {
 });
 
 describe('reverseGeocode', () => {
+  it('can be cancelled', async () => {
+    const fetch = mockFetch({ city: 'Las Vegas', principalSubdivision: '', countryName: '' });
+    const controller = new AbortController();
+    await reverseGeocode(36.1, -115.1, controller.signal);
+    controller.abort();
+    expect(fetch.mock.calls[0]![1].signal?.aborted).toBe(true);
+  });
+
   it('uses the city, falling back to the locality', async () => {
     mockFetch({
       city: '',

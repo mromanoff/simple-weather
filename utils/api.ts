@@ -137,14 +137,18 @@ interface ReverseGeocodeResponse {
 
 // Open-Meteo has no coordinates → name lookup, so "Use my location" names the place via
 // BigDataCloud's keyless client-side endpoint.
-export async function reverseGeocode(latitude: number, longitude: number): Promise<Place> {
+export async function reverseGeocode(
+  latitude: number,
+  longitude: number,
+  signal?: AbortSignal,
+): Promise<Place> {
   const url = new URL('https://api.bigdatacloud.net/data/reverse-geocode-client');
   url.search = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
     localityLanguage: 'en',
   }).toString();
-  const r = await getJson<ReverseGeocodeResponse>(url);
+  const r = await getJson<ReverseGeocodeResponse>(url, signal);
   return {
     name: r.city || r.locality || 'Current location',
     region: r.principalSubdivision || undefined,

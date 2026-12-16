@@ -87,6 +87,24 @@ describe('LocationSearch', () => {
     expect(wrapper.emitted('select')).toBeUndefined();
   });
 
+  it('says whether a failed search was offline or the service', async () => {
+    vi.useFakeTimers();
+    mockFetchImpl(() => Promise.reject(new TypeError('Failed to fetch')));
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    const wrapper = mount(LocationSearch, { props: { placeholder: '' } });
+    await wrapper.find('input').setValue('Paris');
+    await vi.advanceTimersByTimeAsync(300);
+    await flushPromises();
+    expect(wrapper.text()).toContain('You’re offline');
+
+    online.mockReturnValue(true);
+    await wrapper.find('input').setValue('Parisx');
+    await vi.advanceTimersByTimeAsync(300);
+    await flushPromises();
+    expect(wrapper.text()).toContain('Search is unavailable');
+    online.mockRestore();
+  });
+
   it('does not search for a single character and says when nothing matches', async () => {
     vi.useFakeTimers();
     const fetch = mockFetch({});
@@ -123,6 +141,12 @@ describe('getCurrentPlace', () => {
 });
 
 describe('SettingsView', () => {
+  it('labels the unit choice for everyone, not only screen readers', () => {
+    const wrapper = mount(SettingsView);
+    const group = wrapper.get('[role="group"]');
+    expect(wrapper.get(`#${group.attributes('aria-labelledby')}`).text()).toBe('Temperature');
+  });
+
   it('saves the unit', async () => {
     const wrapper = mount(SettingsView);
     await flushPromises();
