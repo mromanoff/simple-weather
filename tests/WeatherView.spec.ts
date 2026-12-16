@@ -2,29 +2,8 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import WeatherIcon from '@/components/WeatherIcon.vue';
 import WeatherView from '@/components/WeatherView.vue';
-import type { Weather } from '@/utils/api';
 import { maskSrc, MONO_ICON_NAMES } from '@/utils/meteocons';
-import { lasVegas } from './fixtures';
-
-const weather: Weather = {
-  place: lasVegas,
-  unit: 'imperial',
-  fetchedAt: 0,
-  timezone: 'America/Los_Angeles',
-  time: Date.UTC(2026, 11, 15, 20) / 1000,
-  sunrise: 0,
-  sunset: 0,
-  temperature: 51.6,
-  high: 58.1,
-  low: 40.2,
-  humidity: 30,
-  code: 45,
-  isDay: true,
-  windSpeed: 7.4,
-  windDirection: 200,
-  pressure: 1013.25,
-  visibility: 16093.44,
-};
+import { weather } from './fixtures';
 
 describe('WeatherView', () => {
   it('shows a spinner while loading with nothing cached', () => {
