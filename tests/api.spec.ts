@@ -55,6 +55,17 @@ describe('fetchWeather', () => {
     mockFetch({}, false);
     await expect(fetchWeather(vegas, 'metric')).rejects.toThrow('500');
   });
+
+  it('throws on a 200 response missing its weather blocks', async () => {
+    mockFetch({ timezone: 'UTC' });
+    await expect(fetchWeather(vegas, 'metric')).rejects.toThrow('Unexpected');
+  });
+
+  it('gives every request a timeout signal', async () => {
+    const fetch = mockFetch(forecastResponse);
+    await fetchWeather(vegas, 'metric');
+    expect(fetch.mock.calls[0]![1].signal).toBeInstanceOf(AbortSignal);
+  });
 });
 
 describe('searchCities', () => {

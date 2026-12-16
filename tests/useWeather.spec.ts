@@ -4,8 +4,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { useWeather } from '@/composables/useWeather';
 import type { Weather } from '@/utils/api';
-import { DEFAULT_PLACE, placeItem, unitItem, weatherItem } from '@/utils/settings';
-import { forecastResponse } from './fixtures';
+import { placeItem, unitItem, weatherItem } from '@/utils/settings';
+import { forecastResponse, lasVegas } from './fixtures';
 
 function mockFetch(impl: () => Promise<unknown>) {
   const fn = vi.fn(impl);
@@ -21,7 +21,7 @@ function run() {
 }
 
 const cached = (overrides: Partial<Weather> = {}): Weather => ({
-  place: DEFAULT_PLACE,
+  place: lasVegas,
   unit: 'imperial',
   fetchedAt: Date.now(),
   timezone: 'America/Los_Angeles',
@@ -41,14 +41,30 @@ const cached = (overrides: Partial<Weather> = {}): Weather => ({
   ...overrides,
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   fakeBrowser.reset();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+  await placeItem.setValue(lasVegas);
 });
 
 describe('useWeather', () => {
-  it('fetches the default place and caches the result', async () => {
+  it('waits for a place on first run, then loads it', async () => {
+    await placeItem.removeValue();
+    const fetch = mockFetch(ok);
+    const { status, weather, stop } = run();
+    await flushPromises();
+    expect(status.value).toBe('unset');
+    expect(fetch).not.toHaveBeenCalled();
+
+    await placeItem.setValue(lasVegas);
+    await flushPromises();
+    expect(status.value).toBe('ready');
+    expect(weather.value?.place.name).toBe('Las Vegas');
+    stop();
+  });
+
+  it('fetches the saved place and caches the result', async () => {
     const fetch = mockFetch(ok);
     const { weather, status, stop } = run();
     expect(status.value).toBe('loading');
@@ -116,7 +132,7 @@ describe('useWeather', () => {
     expect(weather.value?.place.name).toBe('Las Vegas');
 
     mockFetch(() => new Promise((r) => (resolve = r)));
-    await placeItem.setValue({ ...DEFAULT_PLACE, name: 'Paris', latitude: 48.85 });
+    await placeItem.setValue({ ...lasVegas, name: 'Paris', latitude: 48.85 });
     await flushPromises();
     expect(status.value).toBe('loading');
     expect(weather.value).toBeNull();
@@ -151,7 +167,7 @@ describe('useWeather', () => {
     await flushPromises();
     await unitItem.setValue('metric');
     await flushPromises();
-    await placeItem.setValue({ ...DEFAULT_PLACE, name: 'Elsewhere', latitude: 1 });
+    await placeItem.setValue({ ...lasVegas, name: 'Elsewhere', latitude: 1 });
     await flushPromises();
     expect(fetch).toHaveBeenCalledTimes(3);
     stop();

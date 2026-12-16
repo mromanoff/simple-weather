@@ -1,20 +1,36 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
+import LocationSearch from '@/components/LocationSearch.vue';
 import App from '@/entrypoints/popup/App.vue';
-import { forecastResponse } from './fixtures';
+import { placeItem } from '@/utils/settings';
+import { forecastResponse, lasVegas } from './fixtures';
 
+let fetch: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   fakeBrowser.reset();
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValue({ ok: true, json: async () => forecastResponse }),
-  );
+  fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => forecastResponse });
+  vi.stubGlobal('fetch', fetch);
 });
 afterEach(() => vi.unstubAllGlobals());
 
 describe('popup App', () => {
-  it('shows the weather for the default place with the Open-Meteo credit', async () => {
+  it('asks for a place on first run, then shows its weather', async () => {
+    const wrapper = mount(App, { attachTo: document.body });
+    await flushPromises();
+    expect(wrapper.find('h1').text()).toBe('Where’s your weather?');
+    expect(wrapper.find('[aria-label="Settings"]').exists()).toBe(false);
+    expect(fetch).not.toHaveBeenCalled();
+
+    wrapper.findComponent(LocationSearch).vm.$emit('select', lasVegas);
+    await flushPromises();
+    expect(wrapper.find('h1').text()).toBe('Las Vegas');
+    expect(await placeItem.getValue()).toEqual(lasVegas);
+    wrapper.unmount();
+  });
+
+  it('shows the weather for the saved place with the Open-Meteo credit', async () => {
+    await placeItem.setValue(lasVegas);
     const wrapper = mount(App, { attachTo: document.body });
     await flushPromises();
     expect(wrapper.find('h1').text()).toBe('Las Vegas');
@@ -24,6 +40,7 @@ describe('popup App', () => {
   });
 
   it('switches to settings and back', async () => {
+    await placeItem.setValue(lasVegas);
     const wrapper = mount(App, { attachTo: document.body });
     await flushPromises();
 

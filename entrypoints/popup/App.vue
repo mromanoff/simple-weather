@@ -2,6 +2,7 @@
 import { computed, ref, watchEffect } from 'vue';
 import SettingsView from '@/components/SettingsView.vue';
 import WeatherView from '@/components/WeatherView.vue';
+import WelcomeView from '@/components/WelcomeView.vue';
 import ArrowBackIcon from '@/components/icons/ui/ArrowBackIcon.vue';
 import SettingsIcon from '@/components/icons/ui/SettingsIcon.vue';
 import { useWeather } from '@/composables/useWeather';
@@ -30,7 +31,7 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
         <ArrowBackIcon />
       </button>
       <button
-        v-else
+        v-else-if="status !== 'unset'"
         type="button"
         class="App-navButton"
         aria-label="Settings"
@@ -42,8 +43,10 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 
     <main class="App-main">
       <Transition name="fade" mode="out-in">
+        <!-- First run: no place saved yet, so ask for one before any weather. -->
+        <WelcomeView v-if="status === 'unset'" />
         <WeatherView
-          v-if="view === 'weather'"
+          v-else-if="view === 'weather'"
           :weather="weather"
           :status="status"
           @retry="refresh"

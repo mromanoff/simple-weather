@@ -1,3 +1,13 @@
+import type { Place } from '@/utils/api';
+
+export const lasVegas: Place = {
+  name: 'Las Vegas',
+  region: 'Nevada',
+  country: 'United States',
+  latitude: 36.17497,
+  longitude: -115.13722,
+};
+
 // A trimmed Open-Meteo forecast response (imperial, timeformat=unixtime).
 export const forecastResponse = {
   timezone: 'America/Los_Angeles',

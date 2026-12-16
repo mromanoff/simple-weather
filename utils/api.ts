@@ -34,8 +34,12 @@ export interface Weather {
   visibility: number | null;
 }
 
+// A stalled request would leave the spinner (or "Finding your location…") up forever.
+const TIMEOUT_MS = 10_000;
+
 async function getJson<T>(url: URL, signal?: AbortSignal): Promise<T> {
-  const res = await fetch(url, { signal });
+  const timeout = AbortSignal.timeout(TIMEOUT_MS);
+  const res = await fetch(url, { signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
   if (!res.ok) throw new Error(`Request failed: HTTP ${res.status}`);
   return res.json() as Promise<T>;
 }
@@ -76,6 +80,9 @@ export async function fetchWeather(place: Place, unit: Unit, signal?: AbortSigna
   }).toString();
 
   const { timezone, current: c, daily: d } = await getJson<ForecastResponse>(url, signal);
+  // A 200 with a missing block would crash the render later; fail here so the error screen shows.
+  if (!c || !d?.sunrise?.length || !d.sunset?.length)
+    throw new Error('Unexpected weather response');
   return {
     place,
     unit,

@@ -3,11 +3,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import WeatherIcon from '@/components/WeatherIcon.vue';
 import WeatherView from '@/components/WeatherView.vue';
 import type { Weather } from '@/utils/api';
-import { DEFAULT_PLACE } from '@/utils/settings';
 import { maskSrc, MONO_ICON_NAMES } from '@/utils/meteocons';
+import { lasVegas } from './fixtures';
 
 const weather: Weather = {
-  place: DEFAULT_PLACE,
+  place: lasVegas,
   unit: 'imperial',
   fetchedAt: 0,
   timezone: 'America/Los_Angeles',

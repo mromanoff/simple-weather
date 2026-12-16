@@ -56,6 +56,8 @@ function choose(place: Place) {
 }
 
 function onKeydown(event: KeyboardEvent) {
+  // Enter confirms an IME candidate (e.g. Japanese city names); it must not pick a suggestion.
+  if (event.isComposing) return;
   const n = results.value.length;
   if (!open.value) {
     // Reopen suggestions hidden by Escape.
@@ -90,20 +92,22 @@ function onKeydown(event: KeyboardEvent) {
       :placeholder="placeholder"
       @keydown="onKeydown"
     />
-    <ul v-show="open" :id="`${id}-list`" class="LocationSearch-list" role="listbox">
-      <li
-        v-for="(place, i) in results"
-        :id="`${id}-option-${i}`"
-        :key="`${place.latitude},${place.longitude}`"
-        class="LocationSearch-option"
-        :class="{ 'LocationSearch-option--active': i === active }"
-        role="option"
-        :aria-selected="i === active"
-        @mousedown.prevent="choose(place)"
-      >
-        {{ label(place) }}
-      </li>
-    </ul>
+    <Transition name="LocationSearch-reveal">
+      <ul v-show="open" :id="`${id}-list`" class="LocationSearch-list" role="listbox">
+        <li
+          v-for="(place, i) in results"
+          :id="`${id}-option-${i}`"
+          :key="`${place.latitude},${place.longitude}`"
+          class="LocationSearch-option"
+          :class="{ 'LocationSearch-option--active': i === active }"
+          role="option"
+          :aria-selected="i === active"
+          @mousedown.prevent="choose(place)"
+        >
+          {{ label(place) }}
+        </li>
+      </ul>
+    </Transition>
     <p class="LocationSearch-status" aria-live="polite">{{ status }}</p>
   </div>
 </template>
@@ -170,5 +174,22 @@ function onKeydown(event: KeyboardEvent) {
   min-height: 1.4em;
   margin: var(--space--xSmall) 0 0;
   font-size: var(--font-size--small);
+}
+
+.LocationSearch-reveal-enter-active {
+  transition:
+    opacity 0.15s ease-out,
+    transform 0.15s ease-out;
+}
+
+.LocationSearch-reveal-enter-from {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .LocationSearch-reveal-enter-active {
+    transition: none;
+  }
 }
 </style>
