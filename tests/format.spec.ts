@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   compassDirection,
+  compassWords,
   formatDate,
   formatPressure,
   formatTime,
@@ -19,6 +20,13 @@ describe('compassDirection', () => {
     [360, 'N'],
   ])('%i° is %s', (deg, expected) => {
     expect(compassDirection(deg)).toBe(expected);
+  });
+});
+
+describe('compassWords', () => {
+  it('spells out the direction for screen readers', () => {
+    expect(compassWords(200)).toBe('south-southwest');
+    expect(compassWords(360)).toBe('north');
   });
 });
 

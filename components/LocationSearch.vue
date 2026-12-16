@@ -15,10 +15,13 @@ let controller: AbortController | undefined;
 
 const open = computed(() => state.value === 'done' && results.value.length > 0);
 const status = computed(() => {
-  if (state.value === 'error') return 'Search failed. Check your connection.';
+  if (state.value === 'error')
+    return 'Search failed. Check your connection, then edit the text to retry.';
   if (state.value !== 'done') return '';
   const n = results.value.length;
-  return n ? `${n} ${n === 1 ? 'city' : 'cities'} found` : 'No matching cities';
+  return n
+    ? `${n} ${n === 1 ? 'city' : 'cities'} found`
+    : 'No matching cities. Check the spelling.';
 });
 
 const label = (p: Place) => [p.name, p.region, p.country].filter(Boolean).join(', ');

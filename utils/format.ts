@@ -2,6 +2,28 @@ export type Unit = 'metric' | 'imperial';
 
 const COMPASS = 'N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split(' ');
 
+const COMPASS_WORDS = [
+  'north',
+  'north-northeast',
+  'northeast',
+  'east-northeast',
+  'east',
+  'east-southeast',
+  'southeast',
+  'south-southeast',
+  'south',
+  'south-southwest',
+  'southwest',
+  'west-southwest',
+  'west',
+  'west-northwest',
+  'northwest',
+  'north-northwest',
+];
+
+/** "SSW" spoken as screen readers should say it: the direction the wind blows from. */
+export const compassWords = (degrees: number) => COMPASS_WORDS[Math.round(degrees / 22.5) % 16]!;
+
 export function compassDirection(degrees: number): string {
   return COMPASS[Math.round(degrees / 22.5) % 16]!;
 }

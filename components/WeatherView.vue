@@ -77,7 +77,7 @@ const view = computed(() => {
           refreshing
             ? 'Updating…'
             : stale
-              ? `Couldn’t update · last ${view.updated}`
+              ? `Old data · ${view.updated}`
               : `Updated ${view.updated}`
         }}
       </button>

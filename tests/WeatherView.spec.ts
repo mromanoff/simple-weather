@@ -59,7 +59,7 @@ describe('WeatherView', () => {
     expect(wrapper.emitted('retry')).toHaveLength(1);
 
     await wrapper.setProps({ stale: true });
-    expect(button.text()).toContain('Couldn’t update');
+    expect(button.text()).toBe(`Old data · ${button.text().split(' · ')[1]}`);
     await wrapper.setProps({ refreshing: true });
     expect(button.text()).toBe('Updating…');
     expect(button.attributes('disabled')).toBeDefined();
