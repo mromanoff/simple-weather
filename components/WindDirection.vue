@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { compassDirection } from '@/utils/format';
+import { compassDirection, compassWords } from '@/utils/format';
 
 const props = defineProps<{ degrees: number; speed: string }>();
 
 const compass = computed(() => compassDirection(props.degrees));
+const words = computed(() => compassWords(props.degrees));
 </script>
 
 <template>
@@ -21,7 +22,8 @@ const compass = computed(() => compassDirection(props.degrees));
     >
       <path d="M22,12L18,8V11H3V13H18V16L22,12Z" />
     </svg>
-    {{ compass }} {{ speed }}
+    <span aria-hidden="true">{{ compass }} {{ speed }}</span>
+    <span class="visually-hidden">from the {{ words }}, {{ speed }}</span>
   </span>
 </template>
 
