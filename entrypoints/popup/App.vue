@@ -8,7 +8,7 @@ import SettingsIcon from '@/components/icons/ui/SettingsIcon.vue';
 import { useWeather } from '@/composables/useWeather';
 
 const view = ref<'weather' | 'settings'>('weather');
-const { weather, status, stale, refreshing, refresh } = useWeather();
+const { weather, status, stale, refreshing, isDay, refresh } = useWeather();
 
 // A swapped-out button leaves focus on <body>; put it on the new screen's heading instead.
 function focusHeading(el: Element) {
@@ -18,7 +18,7 @@ function focusHeading(el: Element) {
 // Day/night backgrounds follow the place's daylight; settings has its own dark theme.
 const theme = computed(() => {
   if (view.value === 'settings') return 'settings';
-  return weather.value?.isDay === false ? 'night' : 'day';
+  return isDay.value ? 'day' : 'night';
 });
 watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
 </script>

@@ -17,6 +17,8 @@ export function useWeather() {
   // `stale`: the last refresh failed, so the result on screen is older than it should be.
   const stale = ref(false);
   const refreshing = ref(false);
+  // Last known daylight, so the theme doesn't flash the day photo at night while weather loads.
+  const isDay = ref(true);
   let controller: AbortController | undefined;
 
   async function load(force = false) {
@@ -33,6 +35,7 @@ export function useWeather() {
         weatherItem.getValue(),
       ]);
       if (signal.aborted) return;
+      if (cached) isDay.value = cached.isDay;
       // No place chosen yet: nothing to fetch until the user picks one.
       if (!place) {
         weather.value = null;
@@ -56,6 +59,7 @@ export function useWeather() {
       const fresh = await fetchWeather(place, unit, signal);
       if (signal.aborted) return;
       weather.value = fresh;
+      isDay.value = fresh.isDay;
       refreshing.value = false;
       status.value = 'ready';
       // The cache only speeds up the next open; failing to write it shouldn't fail this load.
@@ -72,12 +76,27 @@ export function useWeather() {
     }
   }
 
-  const unwatchers = [placeItem.watch(() => load()), unitItem.watch(() => load())];
+  // Drop the old place's (or unit's) weather the moment the setting changes, not after the reload
+  // has read storage, so the old city never flashes while the new one loads.
+  function showLoading() {
+    weather.value = null;
+    status.value = 'loading';
+  }
+  const unwatchers = [
+    placeItem.watch((place) => {
+      if (place && weather.value && !samePlace(weather.value.place, place)) showLoading();
+      load();
+    }),
+    unitItem.watch((unit) => {
+      if (weather.value && weather.value.unit !== unit) showLoading();
+      load();
+    }),
+  ];
   onScopeDispose(() => {
     unwatchers.forEach((unwatch) => unwatch());
     controller?.abort();
   });
 
   load();
-  return { weather, status, stale, refreshing, refresh: () => load(true) };
+  return { weather, status, stale, refreshing, isDay, refresh: () => load(true) };
 }

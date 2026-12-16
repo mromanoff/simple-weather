@@ -133,6 +133,36 @@ describe('useWeather', () => {
     stop();
   });
 
+  it('drops the old place’s weather as soon as the place changes', async () => {
+    const watch = vi.spyOn(placeItem, 'watch');
+    mockFetch(ok);
+    const { weather, status, stop } = run();
+    await flushPromises();
+    expect(weather.value).not.toBeNull();
+
+    // Call the storage watcher itself: the old city must be gone synchronously, before the
+    // reload has read storage, or it flashes while the new city loads.
+    mockFetch(() => new Promise(() => {}));
+    const paris = { ...lasVegas, name: 'Paris', latitude: 48.85 };
+    watch.mock.calls[0]![0](paris, lasVegas);
+    expect(weather.value).toBeNull();
+    expect(status.value).toBe('loading');
+    stop();
+  });
+
+  it('keeps the last known daylight while the weather for a new place loads', async () => {
+    await weatherItem.setValue(cached({ isDay: false, fetchedAt: Date.now() }));
+    mockFetch(() => new Promise(() => {}));
+    const { isDay, stop } = run();
+    await flushPromises();
+    expect(isDay.value).toBe(false);
+
+    await placeItem.setValue({ ...lasVegas, name: 'Paris', latitude: 48.85 });
+    await flushPromises();
+    expect(isDay.value).toBe(false);
+    stop();
+  });
+
   it('clears the old place’s weather while the new place loads', async () => {
     let resolve!: (v: unknown) => void;
     mockFetch(ok);
