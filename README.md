@@ -43,4 +43,4 @@ To load a build by hand: open `chrome://extensions`, turn on Developer mode, cho
 
 ## Credits
 
-Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Location data based on [GeoNames](https://www.geonames.org). Place names by [BigDataCloud](https://www.bigdatacloud.com). Weather icons: [Meteocons](https://github.com/basmilius/meteocons-poc) by Bas Milius (MIT, see `assets/meteocons/LICENSE`). Typeface: [Rubik](https://fonts.google.com/specimen/Rubik) by Hubert and Fischer (SIL Open Font License 1.1), bundled in `assets/fonts/` (see `assets/fonts/OFL.txt`).
+Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Location data based on [GeoNames](https://www.geonames.org). Weather icons: [Meteocons](https://github.com/basmilius/meteocons-poc) by Bas Milius (MIT, see `assets/meteocons/LICENSE`). Typeface: [Rubik](https://fonts.google.com/specimen/Rubik) by Hubert and Fischer (SIL Open Font License 1.1), bundled in `assets/fonts/` (see `assets/fonts/OFL.txt`).
