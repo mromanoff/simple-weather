@@ -57,7 +57,7 @@ const view = computed(() => {
   <LoadingSpinner v-if="status === 'loading' && !view" />
 
   <div v-else-if="!view" class="WeatherView-error" role="alert">
-    <h1 class="WeatherView-errorTitle">Weather unavailable</h1>
+    <h1 tabindex="-1" class="WeatherView-errorTitle">Weather unavailable</h1>
     <p v-if="offline">You’re offline. Connect to the internet, then try again.</p>
     <p v-else>The weather service didn’t respond. Try again in a moment.</p>
     <button class="WeatherView-retry" type="button" @click="$emit('retry')">Try again</button>
@@ -84,7 +84,7 @@ const view = computed(() => {
     </div>
 
     <header class="WeatherView-location">
-      <h1 class="WeatherView-city">{{ view.city }}</h1>
+      <h1 tabindex="-1" class="WeatherView-city">{{ view.city }}</h1>
       <p class="WeatherView-area">{{ view.area }}</p>
     </header>
 

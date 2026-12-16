@@ -188,6 +188,8 @@ One radius: 8px (`--radius`) on every control, panel, input, listbox and nav but
 ### Buttons
 
 - **Primary (Retry):** a filled tomato block with cream medium text, 44px min height, 8px 24px padding, 8px radius; hover deepens to tomato-dark. Used for the one main action on a screen over the sky: Retry in the weather error state, and the full-width 48px "Use my location" on the welcome screen.
+- **Inline error:** a 16px circle-exclamation icon plus medium-weight 14px text (`InlineError.vue`), `role="alert"`; cream by default, coral on the navy settings screen. The icon is the non-colour cue.
+- **Or divider (welcome):** the dashed cream rule broken by a 14px "or" (`role="separator"`).
 - **Text action ("Use my location"):** cream medium underlined text, no fill, 44px min height, left-aligned; disabled shows `cursor: progress` at 0.7 opacity with "Finding your location…".
 - **Nav icon button:** 40px square, 8px radius, transparent, holding the gear (weather) or back arrow (settings).
 
@@ -224,6 +226,7 @@ Every focusable element shows a 2px solid sun outline at 2px offset.
 - **Do** align content to the single 24px left rail and space on the 4px grid (4 / 8 / 16 / 24 / 32).
 - **Do** stay on the 12 / 14 / 16 / 24 / 88 type ladder in Rubik 300 to 500, with tabular numerals.
 - **Do** use the 8px radius and 1.5px borders for every settings control, and 44px minimum hit height for buttons.
+- **Do** move focus to the new screen's `h1` (`tabindex="-1"`, no ring) after a screen change, since the button that was pressed has gone.
 - **Do** respect reduced motion: no screen fade and Meteocon SMIL stripped.
 - **Do** keep motion to feedback: 120ms button colour, 150ms suggestion reveal, 300ms screen fade; no lifts, count-ups or staggers.
 

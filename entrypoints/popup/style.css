@@ -121,6 +121,11 @@ h2 {
   line-height: var(--line-height);
 }
 
+/* Headings take focus programmatically when a screen opens; a ring there would be noise. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
 a {
   color: var(--link-color);
   text-underline-offset: 0.15em;

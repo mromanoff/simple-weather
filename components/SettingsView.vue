@@ -5,6 +5,7 @@ import { useStoredValue } from '@/composables/useStoredValue';
 import type { Place } from '@/utils/api';
 import { placeItem, unitItem } from '@/utils/settings';
 import CreditsFooter from './CreditsFooter.vue';
+import InlineError from './InlineError.vue';
 import LocationSearch from './LocationSearch.vue';
 import UnitSelector from './UnitSelector.vue';
 
@@ -27,7 +28,7 @@ const { locating, error: locationError, locate } = useMyLocation(select);
 
 <template>
   <section class="SettingsView" aria-labelledby="settings-title">
-    <h1 id="settings-title" class="SettingsView-title">Settings</h1>
+    <h1 id="settings-title" tabindex="-1" class="SettingsView-title">Settings</h1>
 
     <UnitSelector v-model="unit" class="SettingsView-units" />
 
@@ -42,7 +43,7 @@ const { locating, error: locationError, locate } = useMyLocation(select);
     >
       {{ locating ? 'Finding your location…' : 'Use my location' }}
     </button>
-    <p v-if="locationError" class="SettingsView-error" role="alert">{{ locationError }}</p>
+    <InlineError v-if="locationError">{{ locationError }}</InlineError>
 
     <CreditsFooter />
   </section>
@@ -50,6 +51,8 @@ const { locating, error: locationError, locate } = useMyLocation(select);
 
 <style scoped>
 .SettingsView {
+  /* Coral reads well on the navy ground; elsewhere errors stay cream. */
+  --error-color: var(--color--coral);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -84,11 +87,5 @@ const { locating, error: locationError, locate } = useMyLocation(select);
 .SettingsView-locate:disabled {
   cursor: progress;
   opacity: 0.7;
-}
-
-.SettingsView-error {
-  margin: var(--space--small) 0 0;
-  color: var(--color--coral);
-  font-size: var(--font-size--small);
 }
 </style>

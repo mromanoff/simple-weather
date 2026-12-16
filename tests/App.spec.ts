@@ -1,4 +1,5 @@
-import { flushPromises, mount } from '@vue/test-utils';
+import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
+import { Transition } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import LocationSearch from '@/components/LocationSearch.vue';
@@ -35,6 +36,19 @@ describe('popup App', () => {
     await flushPromises();
     expect(wrapper.find('h1').text()).toBe('Las Vegas');
     expect(document.documentElement.getAttribute('theme')).toBe('day');
+    wrapper.unmount();
+  });
+
+  it('moves focus to the new screen’s heading when a screen opens', async () => {
+    await placeItem.setValue(lasVegas);
+    const wrapper = mount(App, { attachTo: document.body });
+    await flushPromises();
+    // Test Utils stubs Transition, so fire the hook it would call once the screen has entered.
+    (wrapper.findComponent(Transition) as unknown as VueWrapper).vm.$emit(
+      'after-enter',
+      wrapper.find('main > *').element,
+    );
+    expect(document.activeElement).toBe(wrapper.find('h1').element);
     wrapper.unmount();
   });
 

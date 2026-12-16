@@ -10,6 +10,11 @@ import { useWeather } from '@/composables/useWeather';
 const view = ref<'weather' | 'settings'>('weather');
 const { weather, status, stale, refreshing, refresh } = useWeather();
 
+// A swapped-out button leaves focus on <body>; put it on the new screen's heading instead.
+function focusHeading(el: Element) {
+  el.querySelector<HTMLElement>('h1')?.focus();
+}
+
 // Day/night backgrounds follow the place's daylight; settings has its own dark theme.
 const theme = computed(() => {
   if (view.value === 'settings') return 'settings';
@@ -42,7 +47,7 @@ watchEffect(() => document.documentElement.setAttribute('theme', theme.value));
     </nav>
 
     <main class="App-main">
-      <Transition name="fade" mode="out-in">
+      <Transition name="fade" mode="out-in" @after-enter="focusHeading">
         <!-- First run: no place saved yet, so ask for one before any weather. -->
         <WelcomeView v-if="status === 'unset'" />
         <WeatherView
