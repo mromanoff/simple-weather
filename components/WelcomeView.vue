@@ -2,6 +2,7 @@
 import { useMyLocation } from '@/composables/useMyLocation';
 import type { Place } from '@/utils/api';
 import { placeItem } from '@/utils/settings';
+import InlineError from './InlineError.vue';
 import CreditsFooter from './CreditsFooter.vue';
 import LocationSearch from './LocationSearch.vue';
 
@@ -12,7 +13,7 @@ const { locating, error, locate } = useMyLocation(choose);
 
 <template>
   <section class="WelcomeView" aria-labelledby="welcome-title">
-    <h1 id="welcome-title" class="WelcomeView-title">Where’s your weather?</h1>
+    <h1 id="welcome-title" tabindex="-1" class="WelcomeView-title">Where’s your weather?</h1>
     <p class="WelcomeView-lead">
       Pick a city once. Its weather appears whenever you click the toolbar icon.
     </p>
@@ -27,9 +28,9 @@ const { locating, error, locate } = useMyLocation(choose);
       {{ locating ? 'Finding your location…' : 'Use my location' }}
     </button>
     <p class="WelcomeView-note">Your location is read only when you press it.</p>
-    <p v-if="error" class="WelcomeView-error" role="alert">{{ error }}</p>
+    <InlineError v-if="error">{{ error }}</InlineError>
 
-    <hr class="WelcomeView-or" />
+    <div class="WelcomeView-or" role="separator">or</div>
 
     <LocationSearch placeholder="Paris, Tokyo…" @select="choose" />
 
@@ -71,19 +72,24 @@ const { locating, error, locate } = useMyLocation(choose);
   cursor: progress;
 }
 
-.WelcomeView-note,
-.WelcomeView-error {
+.WelcomeView-note {
   margin: var(--space--small) 0 0;
   font-size: var(--font-size--small);
 }
 
-/* Coral fails contrast over the photo, so errors stay cream and lean on weight. */
-.WelcomeView-error {
-  font-weight: var(--font-weight--medium);
+.WelcomeView-or {
+  display: flex;
+  gap: var(--space--medium);
+  align-items: center;
+  margin: var(--space--large) 0;
+  font-size: var(--font-size--small);
 }
 
-.WelcomeView-or {
-  width: 100%;
-  margin: var(--space--large) 0;
+/* The dashed rule is the one divider; here it runs out from either side of "or". */
+.WelcomeView-or::before,
+.WelcomeView-or::after {
+  flex: 1;
+  content: '';
+  border-top: 1.5px dashed var(--color--cream-line);
 }
 </style>
