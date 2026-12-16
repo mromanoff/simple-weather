@@ -141,6 +141,17 @@ describe('getCurrentPlace', () => {
 });
 
 describe('SettingsView', () => {
+  it('keeps Use my location a quiet text action', () => {
+    const button = mount(SettingsView).get('.LocateButton--link');
+    expect(button.text()).toBe('Use my location');
+    expect(button.classes()).not.toContain('button-primary');
+  });
+
+  it('credits GeoNames next to place search (Open-Meteo geocoding terms)', () => {
+    const wrapper = mount(SettingsView);
+    expect(wrapper.find('a[href="https://www.geonames.org"]').exists()).toBe(true);
+  });
+
   it('labels the unit choice for everyone, not only screen readers', () => {
     const wrapper = mount(SettingsView);
     const group = wrapper.get('[role="group"]');

@@ -11,10 +11,14 @@ describe('WelcomeView', () => {
     expect(wrapper.get('[role="separator"]').text()).toBe('or');
   });
 
+  it('makes Use my location the one filled action', () => {
+    expect(mount(WelcomeView).get('.LocateButton--primary').classes()).toContain('button-primary');
+  });
+
   it('announces a location error as an alert', async () => {
     mockGeolocation({ code: 1 });
     const wrapper = mount(WelcomeView);
-    await wrapper.get('.WelcomeView-locate').trigger('click');
+    await wrapper.get('.LocateButton--primary').trigger('click');
     await flushPromises();
     expect(wrapper.get('[role="alert"]').text()).toContain('Location access is off');
   });

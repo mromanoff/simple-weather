@@ -31,6 +31,8 @@ describe('popup App', () => {
     const wrapper = mount(App, { attachTo: document.body });
     await flushPromises();
     expect(wrapper.find('h1').text()).toBe('Las Vegas');
+    // CC BY 4.0: the credit link sits with the data it credits.
+    expect(wrapper.find('a[href="https://open-meteo.com/"]').exists()).toBe(true);
     expect(document.documentElement.getAttribute('theme')).toBe('day');
     wrapper.unmount();
   });

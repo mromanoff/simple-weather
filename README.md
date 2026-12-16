@@ -15,6 +15,8 @@ A Chrome extension that shows the current weather for your city at a glance. Reb
 
 ## Privacy
 
+Full policy: [PRIVACY.md](PRIVACY.md).
+
 - Your location is read only when you click **Use my location**. Its coordinates go to Open-Meteo (for the weather) and to [BigDataCloud](https://www.bigdatacloud.com) (to name the place). Neither needs an account or key.
 - City searches go to Open-Meteo's geocoding API.
 - Your chosen place and unit are saved in Chrome's synced extension storage; the last weather result is cached on this device. Nothing else is stored or sent anywhere.
@@ -41,4 +43,4 @@ To load a build by hand: open `chrome://extensions`, turn on Developer mode, cho
 
 ## Credits
 
-Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Place names by [BigDataCloud](https://www.bigdatacloud.com). Weather icons: [Meteocons](https://github.com/basmilius/meteocons-poc) by Bas Milius (MIT, see `assets/meteocons/LICENSE`). Typeface: [Rubik](https://fonts.google.com/specimen/Rubik) by Hubert and Fischer (SIL Open Font License 1.1), bundled in `assets/fonts/` (see `assets/fonts/OFL.txt`).
+Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Location data based on [GeoNames](https://www.geonames.org). Place names by [BigDataCloud](https://www.bigdatacloud.com). Weather icons: [Meteocons](https://github.com/basmilius/meteocons-poc) by Bas Milius (MIT, see `assets/meteocons/LICENSE`). Typeface: [Rubik](https://fonts.google.com/specimen/Rubik) by Hubert and Fischer (SIL Open Font License 1.1), bundled in `assets/fonts/` (see `assets/fonts/OFL.txt`).

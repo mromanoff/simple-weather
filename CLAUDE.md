@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Chrome extension (Manifest V3) showing current weather for the user's city. Vue 3 (`<script setup>`) + TypeScript, built with [WXT](https://wxt.dev) on Vite. A 2026 rewrite of a 2019 Vue 2 extension (`~/Projects/simple-weather-2019`, reference only — it contains leaked API keys; never copy its keys or services).
 
-Data comes from [Open-Meteo](https://open-meteo.com/) (weather and city search) and [BigDataCloud](https://www.bigdatacloud.com)'s client reverse-geocoder (place name for "Use my location" — Open-Meteo can't do coordinates → name). Neither needs a key — keep it that way so nothing secret ships in the bundle. Both send CORS headers, so no `host_permissions` are needed. Open-Meteo is CC BY 4.0, so the app must keep the "Weather by Open-Meteo" credit link (`CreditsFooter.vue`, on the settings and welcome screens, not the weather screen; a test asserts it).
+Data comes from [Open-Meteo](https://open-meteo.com/) (weather and city search) and [BigDataCloud](https://www.bigdatacloud.com)'s client reverse-geocoder (place name for "Use my location" — Open-Meteo can't do coordinates → name). Neither needs a key — keep it that way so nothing secret ships in the bundle. Both send CORS headers, so no `host_permissions` are needed. Open-Meteo is CC BY 4.0 and its terms ask for the credit link next to the data it supplies, so `CreditsFooter.vue` ("Weather by Open-Meteo") is on every screen; the screens with place search add the GeoNames credit its geocoding API requires, plus BigDataCloud (tests assert both). Its free API is non-commercial only (no ads or subscriptions) and limited to 600 calls/min, 5,000/hour, 10,000/day per IP.
 
 ## Commands
 

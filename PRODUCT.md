@@ -27,7 +27,7 @@ A single-city, glance-first popup that needs no account or API key and sends loc
 
 ## Capabilities and Constraints
 
-- Data: Open-Meteo (weather, city search; CC BY 4.0, so the "Weather by Open-Meteo" credit must stay in the app, on the settings and welcome screens) and BigDataCloud (place name for Use my location; credited on the same line).
+- Data: Open-Meteo (weather, city search; CC BY 4.0, so the "Weather by Open-Meteo" credit link stays on every screen, and place search adds the GeoNames credit; the free API is non-commercial only, so no ads or subscriptions) and BigDataCloud (place name for Use my location; credited on the same line as the places credit).
 - No API keys, no `host_permissions`; permissions limited to `geolocation` and `storage`.
 - Any fonts or images ship inside the bundle (no web-font CDN calls).
 - Not in scope: forecasts, multiple cities.
