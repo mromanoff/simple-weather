@@ -44,6 +44,7 @@ const cached = (overrides: Partial<Weather> = {}): Weather => ({
 beforeEach(() => {
   fakeBrowser.reset();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('useWeather', () => {
@@ -104,6 +105,43 @@ describe('useWeather', () => {
     await flushPromises();
     expect(status.value).toBe('ready');
     expect(weather.value?.temperature).toBe(99);
+    stop();
+  });
+
+  it('clears the old place’s weather while the new place loads', async () => {
+    let resolve!: (v: unknown) => void;
+    mockFetch(ok);
+    const { weather, status, stop } = run();
+    await flushPromises();
+    expect(weather.value?.place.name).toBe('Las Vegas');
+
+    mockFetch(() => new Promise((r) => (resolve = r)));
+    await placeItem.setValue({ ...DEFAULT_PLACE, name: 'Paris', latitude: 48.85 });
+    await flushPromises();
+    expect(status.value).toBe('loading');
+    expect(weather.value).toBeNull();
+
+    resolve({ ok: true, json: async () => forecastResponse });
+    await flushPromises();
+    expect(weather.value?.place.name).toBe('Paris');
+    stop();
+  });
+
+  it('shows fetched weather even if saving the cache fails', async () => {
+    mockFetch(ok);
+    vi.spyOn(weatherItem, 'setValue').mockRejectedValue(new Error('QUOTA_BYTES exceeded'));
+    const { status, weather, stop } = run();
+    await flushPromises();
+    expect(status.value).toBe('ready');
+    expect(weather.value?.temperature).toBe(51.3);
+    stop();
+  });
+
+  it('reports an error instead of spinning forever if storage fails', async () => {
+    vi.spyOn(placeItem, 'getValue').mockRejectedValue(new Error('storage broken'));
+    const { status, stop } = run();
+    await flushPromises();
+    expect(status.value).toBe('error');
     stop();
   });
 

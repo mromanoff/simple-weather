@@ -12,7 +12,8 @@ export function formatPressure(hPa: number, unit: Unit): string {
   return unit === 'imperial' ? `${round(hPa * 0.02953, 2)} inHg` : `${round(hPa)} hPa`;
 }
 
-export function formatVisibility(meters: number, unit: Unit): string {
+export function formatVisibility(meters: number | null, unit: Unit): string {
+  if (meters === null) return '—';
   return unit === 'imperial'
     ? `${round(meters / 1609.344, 1)} mi`
     : `${round(meters / 1000, 1)} km`;

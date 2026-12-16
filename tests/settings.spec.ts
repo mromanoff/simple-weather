@@ -65,6 +65,12 @@ describe('LocationSearch', () => {
     await input.trigger('keydown', { key: 'ArrowDown' });
     await input.trigger('keydown', { key: 'ArrowDown' });
     expect(input.attributes('aria-activedescendant')).toMatch(/option-1$/);
+    await input.trigger('keydown', { key: 'Escape' });
+    expect(input.attributes('aria-activedescendant')).toBeUndefined();
+    expect(input.attributes('aria-expanded')).toBe('false');
+    await input.trigger('keydown', { key: 'ArrowDown' }); // reopens
+    await input.trigger('keydown', { key: 'ArrowDown' });
+    await input.trigger('keydown', { key: 'ArrowDown' });
     await input.trigger('keydown', { key: 'Enter' });
 
     expect(wrapper.emitted('select')![0]![0]).toMatchObject({ name: 'Lyon', latitude: 45.75 });

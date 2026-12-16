@@ -31,6 +31,7 @@ describe('unit formatting', () => {
   it('shows visibility in miles or kilometres', () => {
     expect(formatVisibility(16093.44, 'imperial')).toBe('10 mi');
     expect(formatVisibility(24140, 'metric')).toBe('24.1 km');
+    expect(formatVisibility(null, 'metric')).toBe('—');
   });
 
   it('rounds wind speed, which the API already returns in the chosen unit', () => {

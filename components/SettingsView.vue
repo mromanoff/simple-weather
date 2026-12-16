@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onScopeDispose, ref } from 'vue';
 import { useStoredValue } from '@/composables/useStoredValue';
 import type { Place } from '@/utils/api';
 import { getCurrentPlace } from '@/utils/location';
@@ -17,6 +17,9 @@ const placeLabel = computed(() =>
 
 const locating = ref(false);
 const locationError = ref('');
+// A location lookup can take seconds; if the user leaves Settings, drop its result.
+let disposed = false;
+onScopeDispose(() => (disposed = true));
 
 // Picking a place takes the user straight back to its weather.
 function select(next: Place) {
@@ -28,7 +31,8 @@ async function useMyLocation() {
   locating.value = true;
   locationError.value = '';
   try {
-    select(await getCurrentPlace());
+    const here = await getCurrentPlace();
+    if (!disposed) select(here);
   } catch (error) {
     locationError.value = (error as Error).message;
   } finally {

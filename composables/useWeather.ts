@@ -19,27 +19,34 @@ export function useWeather() {
   async function load(force = false) {
     controller?.abort();
     const { signal } = (controller = new AbortController());
-
-    const [place, unit, cached] = await Promise.all([
-      placeItem.getValue(),
-      unitItem.getValue(),
-      weatherItem.getValue(),
-    ]);
-    const usable = cached && cached.unit === unit && samePlace(cached.place, place) ? cached : null;
-
-    if (usable) {
-      weather.value = usable;
-      status.value = 'ready';
-      if (!force && Date.now() - usable.fetchedAt < STALE_AFTER_MS) return;
-    } else {
-      status.value = 'loading';
-    }
+    let usable: Weather | null = null;
 
     try {
+      const [place, unit, cached] = await Promise.all([
+        placeItem.getValue(),
+        unitItem.getValue(),
+        weatherItem.getValue(),
+      ]);
+      if (signal.aborted) return;
+      usable = cached && cached.unit === unit && samePlace(cached.place, place) ? cached : null;
+
+      if (usable) {
+        weather.value = usable;
+        status.value = 'ready';
+        const age = Date.now() - usable.fetchedAt;
+        if (!force && age >= 0 && age < STALE_AFTER_MS) return;
+      } else {
+        // Don't leave another place's (or unit's) weather on screen while loading.
+        weather.value = null;
+        status.value = 'loading';
+      }
+
       const fresh = await fetchWeather(place, unit, signal);
-      await weatherItem.setValue(fresh);
+      if (signal.aborted) return;
       weather.value = fresh;
       status.value = 'ready';
+      // The cache only speeds up the next open; failing to write it shouldn't fail this load.
+      weatherItem.setValue(fresh).catch(() => {});
     } catch {
       if (signal.aborted) return;
       // A failed refresh keeps the stale result on screen; with nothing to show, it's an error.

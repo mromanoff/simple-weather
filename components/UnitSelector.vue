@@ -4,8 +4,8 @@ import type { Unit } from '@/utils/format';
 const unit = defineModel<Unit>({ required: true });
 
 const options: { value: Unit; label: string; name: string }[] = [
-  { value: 'metric', label: 'C°', name: 'Celsius' },
-  { value: 'imperial', label: 'F°', name: 'Fahrenheit' },
+  { value: 'metric', label: '°C', name: 'Celsius' },
+  { value: 'imperial', label: '°F', name: 'Fahrenheit' },
 ];
 </script>
 

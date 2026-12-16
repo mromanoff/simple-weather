@@ -30,8 +30,8 @@ export interface Weather {
   windDirection: number;
   /** sea-level pressure, hPa */
   pressure: number;
-  /** meters */
-  visibility: number;
+  /** meters; null when the weather model has no visibility for this place */
+  visibility: number | null;
 }
 
 async function getJson<T>(url: URL, signal?: AbortSignal): Promise<T> {
@@ -51,7 +51,7 @@ interface ForecastResponse {
     wind_speed_10m: number;
     wind_direction_10m: number;
     pressure_msl: number;
-    visibility: number;
+    visibility: number | null;
   };
   daily: {
     temperature_2m_max: number[];

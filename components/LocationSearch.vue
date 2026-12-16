@@ -57,12 +57,18 @@ function choose(place: Place) {
 
 function onKeydown(event: KeyboardEvent) {
   const n = results.value.length;
-  if (!open.value) return;
+  if (!open.value) {
+    // Reopen suggestions hidden by Escape.
+    if (event.key === 'ArrowDown' && n > 0) state.value = 'done';
+    return;
+  }
   if (event.key === 'ArrowDown') active.value = (active.value + 1) % n;
   else if (event.key === 'ArrowUp') active.value = (active.value - 1 + n) % n;
   else if (event.key === 'Enter' && active.value >= 0) choose(results.value[active.value]!);
-  else if (event.key === 'Escape') state.value = 'idle';
-  else return;
+  else if (event.key === 'Escape') {
+    state.value = 'idle';
+    active.value = -1;
+  } else return;
   event.preventDefault();
 }
 </script>
