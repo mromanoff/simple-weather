@@ -37,7 +37,7 @@ describe('WeatherView', () => {
     const wrapper = mount(WeatherView, {
       props: { weather: { ...weather, fetchedAt: Date.UTC(2026, 11, 15, 20, 5) }, status: 'ready' },
     });
-    const button = wrapper.get('button[aria-label="Refresh weather"]');
+    const button = wrapper.get('button[aria-label$="refresh weather"]');
     expect(button.text()).toMatch(/^Updated 12:05/);
     await button.trigger('click');
     expect(wrapper.emitted('retry')).toHaveLength(1);
@@ -47,6 +47,13 @@ describe('WeatherView', () => {
     await wrapper.setProps({ refreshing: true });
     expect(button.text()).toBe('Updating…');
     expect(button.attributes('disabled')).toBeDefined();
+  });
+
+  it('names the refresh button with its visible text (WCAG 2.5.3)', () => {
+    const button = mount(WeatherView, { props: { weather, status: 'ready' } }).get(
+      'button[aria-label]',
+    );
+    expect(button.attributes('aria-label')).toMatch(new RegExp(`^${button.text()}`));
   });
 
   it('renders the weather', () => {

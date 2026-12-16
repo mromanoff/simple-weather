@@ -51,6 +51,13 @@ const view = computed(() => {
     ],
   };
 });
+
+// The visible text of the refresh button, which its accessible name must start with
+// (WCAG 2.5.3 Label in Name, so voice control users can say what they see).
+const updatedLabel = computed(() => {
+  if (props.refreshing) return 'Updating…';
+  return props.stale ? `Old data · ${view.value?.updated}` : `Updated ${view.value?.updated}`;
+});
 </script>
 
 <template>
@@ -72,16 +79,10 @@ const view = computed(() => {
         type="button"
         class="WeatherView-updated"
         :disabled="refreshing"
-        aria-label="Refresh weather"
+        :aria-label="refreshing ? undefined : `${updatedLabel}, refresh weather`"
         @click="$emit('retry')"
       >
-        {{
-          refreshing
-            ? 'Updating…'
-            : stale
-              ? `Old data · ${view.updated}`
-              : `Updated ${view.updated}`
-        }}
+        {{ updatedLabel }}
       </button>
     </div>
 
