@@ -51,7 +51,7 @@ const view = computed(() => {
 
   <div v-else-if="!view" class="WeatherView-error" role="alert">
     <h1 class="WeatherView-errorTitle">Weather unavailable</h1>
-    <p>Couldn’t load the weather. Check your connection and try again.</p>
+    <p>Couldn’t reach the weather service. Check your connection, then try again.</p>
     <button class="WeatherView-retry" type="button" @click="$emit('retry')">Try again</button>
   </div>
 
@@ -115,6 +115,7 @@ const view = computed(() => {
 }
 
 .WeatherView-area {
+  overflow-wrap: anywhere;
   margin: var(--space--xSmall) 0 var(--space--large);
 }
 

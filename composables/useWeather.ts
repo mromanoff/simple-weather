@@ -8,12 +8,12 @@ const STALE_AFTER_MS = 15 * 60_000;
 const samePlace = (a: Place, b: Place) => a.latitude === b.latitude && a.longitude === b.longitude;
 
 /**
- * Current weather for the saved place and unit. Shows the cached result at once,
+ * Current weather for the saved place and unit (status `unset` until a place is saved). Shows the cached result at once,
  * refetches when it is stale, and reloads whenever settings change.
  */
 export function useWeather() {
   const weather = shallowRef<Weather | null>(null);
-  const status = ref<'loading' | 'ready' | 'error'>('loading');
+  const status = ref<'loading' | 'ready' | 'error' | 'unset'>('loading');
   let controller: AbortController | undefined;
 
   async function load(force = false) {
@@ -28,6 +28,12 @@ export function useWeather() {
         weatherItem.getValue(),
       ]);
       if (signal.aborted) return;
+      // No place chosen yet: nothing to fetch until the user picks one.
+      if (!place) {
+        weather.value = null;
+        status.value = 'unset';
+        return;
+      }
       usable = cached && cached.unit === unit && samePlace(cached.place, place) ? cached : null;
 
       if (usable) {

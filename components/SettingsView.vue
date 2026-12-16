@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onScopeDispose, ref } from 'vue';
+import { computed } from 'vue';
+import { useMyLocation } from '@/composables/useMyLocation';
 import { useStoredValue } from '@/composables/useStoredValue';
 import type { Place } from '@/utils/api';
-import { getCurrentPlace } from '@/utils/location';
 import { placeItem, unitItem } from '@/utils/settings';
 import LocationSearch from './LocationSearch.vue';
 import UnitSelector from './UnitSelector.vue';
@@ -12,14 +12,8 @@ const emit = defineEmits<{ done: [] }>();
 const unit = useStoredValue(unitItem);
 const place = useStoredValue(placeItem);
 const placeLabel = computed(() =>
-  [place.value.name, place.value.country].filter(Boolean).join(', '),
+  place.value ? [place.value.name, place.value.country].filter(Boolean).join(', ') : '',
 );
-
-const locating = ref(false);
-const locationError = ref('');
-// A location lookup can take seconds; if the user leaves Settings, drop its result.
-let disposed = false;
-onScopeDispose(() => (disposed = true));
 
 // Picking a place takes the user straight back to its weather.
 function select(next: Place) {
@@ -27,18 +21,7 @@ function select(next: Place) {
   emit('done');
 }
 
-async function useMyLocation() {
-  locating.value = true;
-  locationError.value = '';
-  try {
-    const here = await getCurrentPlace();
-    if (!disposed) select(here);
-  } catch (error) {
-    locationError.value = (error as Error).message;
-  } finally {
-    locating.value = false;
-  }
-}
+const { locating, error: locationError, locate } = useMyLocation(select);
 </script>
 
 <template>
@@ -54,7 +37,7 @@ async function useMyLocation() {
       class="SettingsView-locate"
       :disabled="locating"
       :aria-busy="locating"
-      @click="useMyLocation"
+      @click="locate"
     >
       {{ locating ? 'Finding your location…' : 'Use my location' }}
     </button>

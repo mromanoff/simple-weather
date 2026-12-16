@@ -187,7 +187,7 @@ One radius: 8px (`--radius`) on every control, panel, input, listbox and nav but
 
 ### Buttons
 
-- **Primary (Retry):** a filled tomato block with cream medium text, 44px min height, 8px 24px padding, 8px radius; hover deepens to tomato-dark. Used once, in the weather error state.
+- **Primary (Retry):** a filled tomato block with cream medium text, 44px min height, 8px 24px padding, 8px radius; hover deepens to tomato-dark. Used for the one main action on a screen over the sky: Retry in the weather error state, and the full-width 48px "Use my location" on the welcome screen.
 - **Text action ("Use my location"):** cream medium underlined text, no fill, 44px min height, left-aligned; disabled shows `cursor: progress` at 0.7 opacity with "Finding your location…".
 - **Nav icon button:** 40px square, 8px radius, transparent, holding the gear (weather) or back arrow (settings).
 
@@ -207,6 +207,10 @@ The signature grid unit: a 32px monochrome Meteocon painted in `currentColor` th
 
 Display numeral with its top-aligned 32px symbol, a sun-coloured low/high line separated by an `aria-hidden` middle dot, and the description; the animated Meteocon sits to the right.
 
+### Welcome screen
+
+Shown on first run, before any place is saved, over the day sky (no gear). A 24px medium question as the title, one lead line, the full-width tomato "Use my location" with a 14px privacy note under it, the dashed rule, then the city search with a "Paris, Tokyo…" placeholder. Errors stay cream at 14px medium, since coral fails contrast over the photo. Credits group at the foot.
+
 ### Focus
 
 Every focusable element shows a 2px solid sun outline at 2px offset.
@@ -221,6 +225,7 @@ Every focusable element shows a 2px solid sun outline at 2px offset.
 - **Do** stay on the 12 / 14 / 16 / 24 / 88 type ladder in Rubik 300 to 500, with tabular numerals.
 - **Do** use the 8px radius and 1.5px borders for every settings control, and 44px minimum hit height for buttons.
 - **Do** respect reduced motion: no screen fade and Meteocon SMIL stripped.
+- **Do** keep motion to feedback: 120ms button colour, 150ms suggestion reveal, 300ms screen fade; no lifts, count-ups or staggers.
 
 ### Don't:
 

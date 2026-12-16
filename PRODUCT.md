@@ -21,7 +21,8 @@ A single-city, glance-first popup that needs no account or API key and sends loc
 ## Operating Context
 
 - Chrome extension popup, fixed 375 × 594 px, opened over whatever page the user is on; often at 200% browser zoom for some users (the popup must scroll then).
-- Two screens: weather, and settings (°C/°F, city search, Use my location).
+- Two screens: weather, and settings (°C/°F, city search, Use my location). On first open, before any city is saved, a welcome screen asks for one (Use my location or search); nothing is fetched until then.
+- °C/°F defaults from the browser's region until the user picks one.
 - The look follows the place's daylight: a day theme and a night theme; settings has its own theme.
 
 ## Capabilities and Constraints

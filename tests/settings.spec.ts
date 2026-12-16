@@ -4,7 +4,7 @@ import { fakeBrowser } from 'wxt/testing/fake-browser';
 import LocationSearch from '@/components/LocationSearch.vue';
 import SettingsView from '@/components/SettingsView.vue';
 import { getCurrentPlace } from '@/utils/location';
-import { placeItem, unitItem } from '@/utils/settings';
+import { localeUnit, placeItem, unitItem } from '@/utils/settings';
 
 const paris = {
   name: 'Paris',
@@ -40,6 +40,18 @@ beforeEach(() => fakeBrowser.reset());
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
+});
+
+describe('localeUnit', () => {
+  it('picks °F where it is the everyday unit and °C elsewhere', () => {
+    expect(localeUnit('en-US')).toBe('imperial');
+    expect(localeUnit('en')).toBe('imperial');
+    expect(localeUnit('es-PR')).toBe('imperial');
+    expect(localeUnit('en-GB')).toBe('metric');
+    expect(localeUnit('de')).toBe('metric');
+    expect(localeUnit('ja-JP')).toBe('metric');
+    expect(localeUnit('not a locale')).toBe('metric');
+  });
 });
 
 describe('LocationSearch', () => {

@@ -6,6 +6,7 @@ A Chrome extension that shows the current weather for your city at a glance. Reb
 
 - Current temperature, today's low and high, conditions, wind, humidity, pressure, visibility, sunrise and sunset
 - Animated [Meteocons](https://github.com/basmilius/meteocons-poc) weather icons for every Open-Meteo condition, day and night (still images when your system asks for reduced motion)
+- Asks for your city on first open; °C/°F follows your browser's region until you choose
 - °C/°F, city search, and **Use my location**
 - **Vue 3 + TypeScript** (`<script setup>`), built with **Vite** through [WXT](https://wxt.dev)
 - **Manifest V3**, no background script, two permissions: `geolocation` and `storage`
