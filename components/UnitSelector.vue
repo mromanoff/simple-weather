@@ -22,7 +22,7 @@ const options: { value: Unit; label: string; name: string }[] = [
         class="UnitSelector-button"
         :class="{ 'UnitSelector-button--active': unit === option.value }"
         :aria-pressed="unit === option.value"
-        :aria-label="option.name"
+        :aria-label="`${option.label} ${option.name}`"
         @click="unit = option.value"
       >
         {{ option.label }}

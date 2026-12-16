@@ -160,14 +160,19 @@ describe('SettingsView', () => {
     expect(wrapper.get(`#${group.attributes('aria-labelledby')}`).text()).toBe('Temperature');
   });
 
+  it('names every labelled button with its visible text (WCAG 2.5.3)', () => {
+    for (const button of mount(SettingsView).findAll('button[aria-label]'))
+      expect(button.attributes('aria-label')).toContain(button.text());
+  });
+
   it('saves the unit', async () => {
     const wrapper = mount(SettingsView);
     await flushPromises();
-    expect(wrapper.find('[aria-label="Fahrenheit"]').attributes('aria-pressed')).toBe('true');
+    expect(wrapper.find('[aria-label="°F Fahrenheit"]').attributes('aria-pressed')).toBe('true');
 
-    await wrapper.find('[aria-label="Celsius"]').trigger('click');
+    await wrapper.find('[aria-label="°C Celsius"]').trigger('click');
     expect(await unitItem.getValue()).toBe('metric');
-    expect(wrapper.find('[aria-label="Celsius"]').attributes('aria-pressed')).toBe('true');
+    expect(wrapper.find('[aria-label="°C Celsius"]').attributes('aria-pressed')).toBe('true');
   });
 
   it('saves my location and returns to the weather', async () => {
