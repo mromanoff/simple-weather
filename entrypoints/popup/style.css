@@ -1,8 +1,112 @@
+/* Design tokens and base styles, ported from the 2019 theme.css / base.css / typography.css. */
 :root {
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
+  --layout--width: 375px;
+  --layout--height: 594px;
+
+  --color--blue300: #76bfff;
+  --color--blue400: #3498ef;
+  --color--blue600: #398bd3;
+  --color--grey400: #78909c;
+  --color--grey700: #455a64;
+  --color--grey800: #37474f;
+  --color--grey900: #263238;
+  --color--red300: #ff8e8e;
+  --color--white: #fff;
+
+  --text-color: var(--color--white);
+  --link-color: var(--color--white);
+
+  --font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+  --line-height: 1.4;
+  --font-size--xxSmall: 0.65rem;
+  --font-size--small: 0.875rem;
+  --font-size--medium: 1rem;
+  --font-size--large: 1.125rem;
+  --font-size--xLarge: 1.5rem;
+
+  --font-weight--light: 300;
+  --font-weight--normal: 400;
+
+  --space--xSmall: 0.25rem;
+  --space--small: 0.5rem;
+  --space--medium: 1rem;
+  --space--large: 1.5rem;
+  --space--xLarge: 2rem;
+}
+
+:root[theme='day'] {
+  --background-color: #4384fa;
+  --background-image: url('../../assets/img/bg-day.jpg');
+}
+
+:root[theme='night'] {
+  --background-color: #333a70;
+  --background-image: url('../../assets/img/bg-night.jpg');
+}
+
+:root[theme='settings'] {
+  --background-color: var(--color--grey900);
+  --background-image: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  width: var(--layout--width);
+  height: var(--layout--height);
+  overflow: hidden;
+  color: var(--text-color);
+  background: var(--background-color) var(--background-image) top left / cover no-repeat;
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: var(--line-height);
+  transition: background-color 0.3s ease;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: var(--line-height);
+}
+
+a {
+  color: var(--link-color);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color--blue300);
+  outline-offset: 2px;
+}
+
+hr {
+  height: 1px;
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.4;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
