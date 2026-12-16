@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useMyLocation } from '@/composables/useMyLocation';
 import { useStoredValue } from '@/composables/useStoredValue';
 import type { Place } from '@/utils/api';
@@ -17,9 +17,17 @@ const placeLabel = computed(() =>
   place.value ? [place.value.name, place.value.country].filter(Boolean).join(', ') : '',
 );
 
-// Picking a place takes the user straight back to its weather.
-function select(next: Place) {
-  place.value = next;
+// Picking a place takes the user straight back to its weather. The write finishes first, so
+// useWeather has already dropped the old city's weather when the weather screen returns.
+const saveError = ref('');
+async function select(next: Place) {
+  saveError.value = '';
+  try {
+    await placeItem.setValue(next);
+  } catch {
+    saveError.value = 'Couldn’t save your city. Try again.';
+    return;
+  }
   emit('done');
 }
 
@@ -43,7 +51,7 @@ const { locating, error: locationError, locate } = useMyLocation(select);
     >
       {{ locating ? 'Finding your location…' : 'Use my location' }}
     </button>
-    <InlineError v-if="locationError">{{ locationError }}</InlineError>
+    <InlineError v-if="locationError || saveError">{{ locationError || saveError }}</InlineError>
 
     <CreditsFooter />
   </section>

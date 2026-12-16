@@ -148,6 +148,15 @@ describe('SettingsView', () => {
     expect(wrapper.emitted('done')).toHaveLength(1);
   });
 
+  it('stays on settings with an error when the chosen city cannot be saved', async () => {
+    vi.spyOn(placeItem, 'setValue').mockRejectedValue(new Error('quota'));
+    const wrapper = mount(SettingsView);
+    wrapper.findComponent(LocationSearch).vm.$emit('select', { ...paris, region: 'Île-de-France' });
+    await flushPromises();
+    expect(wrapper.find('[role="alert"]').text()).toContain('Couldn’t save your city');
+    expect(wrapper.emitted('done')).toBeUndefined();
+  });
+
   it('shows why my location failed', async () => {
     mockGeolocation({ code: 3 });
     const wrapper = mount(SettingsView);
