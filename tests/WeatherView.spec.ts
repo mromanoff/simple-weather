@@ -1,10 +1,10 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import WeatherIcon from '@/components/WeatherIcon.vue';
 import WeatherView from '@/components/WeatherView.vue';
 import type { Weather } from '@/utils/api';
 import { DEFAULT_PLACE } from '@/utils/settings';
-import { describeWeather } from '@/utils/weather-codes';
+import { ICON_NAMES } from '@/utils/meteocons';
 
 const weather: Weather = {
   place: DEFAULT_PLACE,
@@ -65,13 +65,28 @@ describe('WeatherView', () => {
 });
 
 describe('WeatherIcon', () => {
-  // Guards the WMO → icon map against names with no matching file.
-  it.each([0, 1, 2, 3, 45, 51, 56, 61, 71, 95, 96])('has an icon file for code %i', (code) => {
-    for (const isDay of [true, false]) {
-      const { icon } = describeWeather(code, isDay);
-      const html = mount(WeatherIcon, { props: { name: icon } }).html();
-      const fallback = mount(WeatherIcon, { props: { name: 'cloud' } }).html();
-      if (icon !== 'cloud') expect(html, icon).not.toBe(fallback);
-    }
+  afterEach(() => vi.unstubAllGlobals());
+
+  const svgOf = (name: string) =>
+    decodeURIComponent(
+      mount(WeatherIcon, { props: { name } }).get('img').attributes('src')!.split(',')[1]!,
+    );
+
+  it('is a decorative animated image', () => {
+    const img = mount(WeatherIcon, { props: { name: 'clear-day' } }).get('img');
+    expect(img.attributes('alt')).toBe('');
+    expect(svgOf('clear-day')).toMatch(/<animate/);
+  });
+
+  it('has a file for every detail-row icon', () => {
+    for (const name of ['wind', 'humidity', 'barometer', 'mist', 'sunrise', 'sunset'])
+      expect(ICON_NAMES).toContain(name);
+  });
+
+  it('shows a still frame when the user prefers reduced motion', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce') }));
+    const svg = svgOf('thunderstorms-day-rain');
+    expect(svg).toMatch(/^<svg/);
+    expect(svg).not.toMatch(/<animate|<set\b/);
   });
 });

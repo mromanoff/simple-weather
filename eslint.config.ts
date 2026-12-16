@@ -6,10 +6,5 @@ export default defineConfigWithVueTs(
   { ignores: ['.output/**', '.wxt/**', 'node_modules/**'] },
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommended,
-  // Weather icon file names are the WMO icon keys (rain, fog, …), looked up by name.
-  {
-    files: ['components/icons/weather/**'],
-    rules: { 'vue/multi-word-component-names': 'off' },
-  },
   skipFormatting,
 );

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ICON_NAMES } from '@/utils/meteocons';
 import { describeWeather } from '@/utils/weather-codes';
 
 // Every code in Open-Meteo's WMO table (https://open-meteo.com/en/docs).
@@ -12,22 +13,24 @@ describe('describeWeather', () => {
     const day = describeWeather(code, true);
     const night = describeWeather(code, false);
     expect(day.description).not.toBe('Unknown');
-    expect(day.icon).toBeTruthy();
-    expect(night.icon).toBeTruthy();
+    // Every mapped name must have its file in assets/meteocons/.
+    expect(ICON_NAMES).toContain(day.icon);
+    expect(ICON_NAMES).toContain(night.icon);
   });
 
   it('uses day and night variants', () => {
-    expect(describeWeather(0, true)).toEqual({ description: 'Clear sky', icon: 'sunny-day' });
-    expect(describeWeather(0, false)).toEqual({ description: 'Clear sky', icon: 'moon' });
+    expect(describeWeather(0, true)).toEqual({ description: 'Clear sky', icon: 'clear-day' });
+    expect(describeWeather(0, false)).toEqual({ description: 'Clear sky', icon: 'clear-night' });
   });
 
-  it('maps the conditions the 2019 set lacked to the new icons', () => {
-    expect(describeWeather(45, true).icon).toBe('fog');
-    expect(describeWeather(66, false).icon).toBe('sleet');
-    expect(describeWeather(73, true).icon).toBe('snow');
+  it('shows intensity as cloud cover: slight, moderate, heavy', () => {
+    expect(describeWeather(61, true).icon).toBe('partly-cloudy-day-rain');
+    expect(describeWeather(63, true).icon).toBe('overcast-day-rain');
+    expect(describeWeather(65, false).icon).toBe('extreme-night-rain');
   });
 
-  it('falls back to a plain cloud for unknown codes', () => {
-    expect(describeWeather(42, true)).toEqual({ description: 'Unknown', icon: 'cloud' });
+  it('falls back to "not available" for unknown codes', () => {
+    expect(describeWeather(42, true)).toEqual({ description: 'Unknown', icon: 'not-available' });
+    expect(ICON_NAMES).toContain('not-available');
   });
 });
