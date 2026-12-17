@@ -1,19 +1,87 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simple Weather: Web Store fill sheet</title>
-<style>
-body{font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:32px auto;padding:0 20px;color:#1e2550}
-h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:36px 0 4px;border-bottom:2px solid #1e2550;padding-bottom:4px}
-.note{color:#555;margin:4px 0 12px}.field{margin:16px 0;padding:12px 14px;border:1.5px solid #c9cde6;border-radius:8px}
-.label{font-weight:600;margin-bottom:6px}pre{white-space:pre-wrap;word-wrap:break-word;font:inherit;margin:0 0 10px;background:#f5f6fb;padding:10px;border-radius:6px}
-button{font:inherit;font-weight:600;padding:8px 18px;border:0;border-radius:8px;background:#c2412d;color:#fff;cursor:pointer;min-height:44px}
-button.done{background:#2a7a3b}.manual{color:#555}
-</style></head><body>
-<h1>Simple Weather: Web Store fill sheet</h1>
-<p class="note">Work top to bottom, one dashboard tab at a time. Press Copy, then paste into the matching field. Fields without a Copy button need a click or a tick, as described.</p>
-<h2>1. Package tab</h2>
-<p class="note">Already done: version 3.0.0 uploaded. The name and the short summary come from the package, so there is nothing to type.</p>
-<h2>2. Store listing tab</h2>
-<div class="field"><div class="label">Description (the big text box)</div><pre>Open Simple Weather and see the weather for your city in two seconds.
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simple Weather: Web Store fill sheet</title>
+    <style>
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        max-width: 820px;
+        margin: 32px auto;
+        padding: 0 20px;
+        color: #1e2550;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 36px 0 4px;
+        border-bottom: 2px solid #1e2550;
+        padding-bottom: 4px;
+      }
+      .note {
+        color: #555;
+        margin: 4px 0 12px;
+      }
+      .field {
+        margin: 16px 0;
+        padding: 12px 14px;
+        border: 1.5px solid #c9cde6;
+        border-radius: 8px;
+      }
+      .label {
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        font: inherit;
+        margin: 0 0 10px;
+        background: #f5f6fb;
+        padding: 10px;
+        border-radius: 6px;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        padding: 8px 18px;
+        border: 0;
+        border-radius: 8px;
+        background: #c2412d;
+        color: #fff;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      button.done {
+        background: #2a7a3b;
+      }
+      .manual {
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Simple Weather: Web Store fill sheet</h1>
+    <p class="note">
+      Work top to bottom, one dashboard tab at a time. Press Copy, then paste into the matching
+      field. Fields without a Copy button need a click or a tick, as described.
+    </p>
+    <h2>1. Package tab</h2>
+    <p class="note">
+      Already done: version 3.0.0 uploaded. The name and the short summary come from the package, so
+      there is nothing to type.
+    </p>
+    <h2>2. Store listing tab</h2>
+    <div class="field">
+      <div class="label">Description (the big text box)</div>
+      <pre>
+Open Simple Weather and see the weather for your city in two seconds.
 
 - Current temperature, today&#x27;s low and high, and conditions
 - Wind (and where it comes from), humidity, pressure, visibility, sunrise and sunset
@@ -25,35 +93,138 @@ button.done{background:#2a7a3b}.manual{color:#555}
 
 Private by design: no account, no analytics, no ads. Your location is read only when you press &quot;Use my location&quot;. City and unit are saved in Chrome; the developer receives nothing.
 
-Weather data by Open-Meteo.com (CC BY 4.0). Location data based on GeoNames. Icons: Meteocons (MIT).</pre><button type="button" onclick="c(this)">Copy</button></div>
-<div class="field"><div class="label">Category</div><pre>Pick the closest of: News &amp; Weather (if offered) or Productivity.</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<div class="field"><div class="label">Language</div><pre>English</pre><button type="button" onclick="c(this)">Copy</button></div>
-<div class="field"><div class="label">Homepage URL (optional)</div><pre>https://github.com/mromanoff/simple-weather</pre><button type="button" onclick="c(this)">Copy</button></div>
-<div class="field"><div class="label">Support URL (optional)</div><pre>https://github.com/mromanoff/simple-weather/issues</pre><button type="button" onclick="c(this)">Copy</button></div>
-<div class="field"><div class="label">Store icon</div><pre>Usually filled from the package (128x128). If it asks: public/icon/128.png in the project.</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<div class="field"><div class="label">Screenshots (upload in this order)</div><pre>From store/screenshots/ :
+Weather data by Open-Meteo.com (CC BY 4.0). Location data based on GeoNames. Icons: Meteocons (MIT).</pre>
+      <button type="button" onclick="c(this)">Copy</button>
+    </div>
+    <div class="field">
+      <div class="label">Category</div>
+      <pre>Pick the closest of: News &amp; Weather (if offered) or Productivity.</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <div class="field">
+      <div class="label">Language</div>
+      <pre>English</pre>
+      <button type="button" onclick="c(this)">Copy</button>
+    </div>
+    <div class="field">
+      <div class="label">Homepage URL (optional)</div>
+      <pre>https://github.com/mromanoff/simple-weather</pre>
+      <button type="button" onclick="c(this)">Copy</button>
+    </div>
+    <div class="field">
+      <div class="label">Support URL (optional)</div>
+      <pre>https://github.com/mromanoff/simple-weather/issues</pre>
+      <button type="button" onclick="c(this)">Copy</button>
+    </div>
+    <div class="field">
+      <div class="label">Store icon</div>
+      <pre>
+Usually filled from the package (128x128). If it asks: public/icon/128.png in the project.</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <div class="field">
+      <div class="label">Screenshots (upload in this order)</div>
+      <pre>
+From store/screenshots/ :
 1. weather-day.png
 2. weather-night.png
 3. settings.png
-4. welcome.png</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<div class="field"><div class="label">Small promo tile (440x280)</div><pre>Only if the dashboard marks it required. Tell Claude and it will make one.</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<h2>3. Privacy tab</h2>
-<div class="field"><div class="label">Single purpose description</div><pre>Show the current weather for one city the user chooses, in the toolbar popup.</pre><button type="button" onclick="c(this)">Copy</button></div>
-<div class="field"><div class="label">Permission justification: geolocation</div><pre>Used only when the user presses &quot;Use my location&quot; in the popup, to find the city for the weather. It is never read in the background or at startup.</pre><button type="button" onclick="c(this)">Copy</button></div>
-<div class="field"><div class="label">Permission justification: storage</div><pre>Saves the user&#x27;s chosen city and temperature unit (synced storage) and caches the last weather result so the popup opens quickly (local storage).</pre><button type="button" onclick="c(this)">Copy</button></div>
-<div class="field"><div class="label">Are you using remote code?</div><pre>No. (No remote code, no host permissions.)</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<div class="field"><div class="label">Data usage: what do you collect?</div><pre>Tick ONLY &quot;Location&quot;. Leave every other box unticked.</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<div class="field"><div class="label">Data usage: certifications (3 boxes)</div><pre>Tick all three: not sold to third parties; not used for purposes unrelated to the single purpose; not used for creditworthiness or lending.</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<div class="field"><div class="label">Privacy policy URL</div><pre>https://github.com/mromanoff/simple-weather/blob/main/PRIVACY.md</pre><button type="button" onclick="c(this)">Copy</button></div>
-<h2>4. Distribution tab</h2>
-<div class="field"><div class="label">Pricing</div><pre>Free</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<div class="field"><div class="label">Visibility</div><pre>Public (or Unlisted if you want to test the link first).</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<div class="field"><div class="label">Regions</div><pre>All regions, unless you want to limit them.</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<h2>5. Account (left menu, if it nags you)</h2>
-<div class="field"><div class="label">Contact email</div><pre>Must be set and verified before you can publish. Use the email you want shown to Google for this extension.</pre><span class="manual">Nothing to copy: do this by hand.</span></div>
-<script>
-function c(b){var t=b.parentNode.querySelector('pre').textContent;
-function ok(){b.textContent='Copied';b.className='done';setTimeout(function(){b.textContent='Copy';b.className=''},1500)}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
-function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}}
-</script></body></html>
+4. welcome.png</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <div class="field">
+      <div class="label">Small promo tile (440x280)</div>
+      <pre>Only if the dashboard marks it required. Tell Claude and it will make one.</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <h2>3. Privacy tab</h2>
+    <div class="field">
+      <div class="label">Single purpose description</div>
+      <pre>Show the current weather for one city the user chooses, in the toolbar popup.</pre>
+      <button type="button" onclick="c(this)">Copy</button>
+    </div>
+    <div class="field">
+      <div class="label">Permission justification: geolocation</div>
+      <pre>
+Used only when the user presses &quot;Use my location&quot; in the popup, to find the city for the weather. It is never read in the background or at startup.</pre>
+      <button type="button" onclick="c(this)">Copy</button>
+    </div>
+    <div class="field">
+      <div class="label">Permission justification: storage</div>
+      <pre>
+Saves the user&#x27;s chosen city and temperature unit (synced storage) and caches the last weather result so the popup opens quickly (local storage).</pre>
+      <button type="button" onclick="c(this)">Copy</button>
+    </div>
+    <div class="field">
+      <div class="label">Are you using remote code?</div>
+      <pre>No. (No remote code, no host permissions.)</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <div class="field">
+      <div class="label">Data usage: what do you collect?</div>
+      <pre>Tick ONLY &quot;Location&quot;. Leave every other box unticked.</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <div class="field">
+      <div class="label">Data usage: certifications (3 boxes)</div>
+      <pre>
+Tick all three: not sold to third parties; not used for purposes unrelated to the single purpose; not used for creditworthiness or lending.</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <div class="field">
+      <div class="label">Privacy policy URL</div>
+      <pre>https://github.com/mromanoff/simple-weather/blob/main/PRIVACY.md</pre>
+      <button type="button" onclick="c(this)">Copy</button>
+    </div>
+    <h2>4. Distribution tab</h2>
+    <div class="field">
+      <div class="label">Pricing</div>
+      <pre>Free</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <div class="field">
+      <div class="label">Visibility</div>
+      <pre>Public (or Unlisted if you want to test the link first).</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <div class="field">
+      <div class="label">Regions</div>
+      <pre>All regions, unless you want to limit them.</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <h2>5. Account (left menu, if it nags you)</h2>
+    <div class="field">
+      <div class="label">Contact email</div>
+      <pre>
+Must be set and verified before you can publish. Use the email you want shown to Google for this extension.</pre>
+      <span class="manual">Nothing to copy: do this by hand.</span>
+    </div>
+    <script>
+      function c(b) {
+        var t = b.parentNode.querySelector('pre').textContent;
+        function ok() {
+          b.textContent = 'Copied';
+          b.className = 'done';
+          setTimeout(function () {
+            b.textContent = 'Copy';
+            b.className = '';
+          }, 1500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(ok, fb);
+        } else {
+          fb();
+        }
+        function fb() {
+          var a = document.createElement('textarea');
+          a.value = t;
+          document.body.appendChild(a);
+          a.select();
+          document.execCommand('copy');
+          a.remove();
+          ok();
+        }
+      }
+    </script>
+  </body>
+</html>
